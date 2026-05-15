@@ -1,0 +1,13 @@
+# Archivos de sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archivos de editores
+.vscode/
+.idea/
+*.swp
+
+# Archivos temporales
+*.log
+*.tmp
