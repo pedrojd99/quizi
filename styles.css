@@ -1,3 +1,28 @@
+/* ============================================================
+   Sistema visual v2 "electric" (design-v2/ — decidido 2026-05-16)
+   Tokens disponibles para reemplazar gradualmente el teal actual.
+   No se aplican aun a los componentes existentes; solo se exponen.
+   ============================================================ */
+:root {
+    /* Paleta electric */
+    --q-primary: #6B5BFF;     /* electric indigo - boton primario */
+    --q-primary-deep: #4B3DDB;
+    --q-lime: #D6FF3E;        /* acid lime - progreso, exito */
+    --q-pop: #FF4D8F;         /* hot pink - atencion, errores, retos */
+    --q-ink: #0F0E12;         /* casi negro - tipografia e UI */
+    --q-cream: #FAF7F0;       /* crema/papel - fondo principal */
+    --q-cream-2: #F0EBDC;     /* crema sombra - fondos secundarios */
+    --q-success: #1FD37A;
+    --q-warning: #FFB020;
+    --q-error: #FF5252;
+
+    /* Tipografias */
+    --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+    --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, "JetBrains Mono", monospace;
+    --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+}
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     input, textarea, select { transition: border-color 0.2s; }
