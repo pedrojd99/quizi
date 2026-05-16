@@ -1595,3 +1595,1001 @@
     }
 }
 
+/* ============================================================
+   PANTALLA HOME / PROYECTOS · DISEÑO v2 ELECTRIC
+   Scoped a #panel-proyectos: no afecta resto de paneles.
+   Inspirado en design-v2/project/screens-1.jsx (HomeMobile).
+   ============================================================ */
+
+#panel-proyectos {
+    background: var(--q-cream);
+    border-radius: 22px;
+    padding: 28px 24px;
+    box-shadow: 0 8px 28px rgba(15, 14, 18, 0.06);
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+/* Cabecera "Mis proyectos" + botones */
+#panel-proyectos .proyectos-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+#panel-proyectos .proyectos-cabecera h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    color: var(--q-ink);
+    margin: 0;
+}
+#panel-proyectos .proyectos-cabecera .btn {
+    background: var(--q-ink);
+    color: var(--q-cream);
+    border: 0;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 14px;
+    transition: transform 0.15s, background 0.15s;
+}
+#panel-proyectos .proyectos-cabecera .btn:hover {
+    transform: translateY(-1px);
+    background: #000;
+}
+#panel-proyectos .proyectos-cabecera .btn-secundario,
+#panel-proyectos .proyectos-cabecera label.btn-secundario {
+    background: transparent;
+    color: rgba(15, 14, 18, 0.65);
+    border: 1px solid rgba(15, 14, 18, 0.15);
+}
+#panel-proyectos .proyectos-cabecera .btn-secundario:hover,
+#panel-proyectos .proyectos-cabecera label.btn-secundario:hover {
+    color: var(--q-ink);
+    border-color: var(--q-ink);
+    background: transparent;
+}
+
+/* Tarjeta de proyecto */
+#panel-proyectos .proyecto-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: white;
+    border: 1px solid rgba(15, 14, 18, 0.06);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+    box-shadow: 0 0 0 1px rgba(15, 14, 18, 0.02);
+}
+#panel-proyectos .proyecto-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(15, 14, 18, 0.18);
+    box-shadow: 0 6px 18px rgba(107, 91, 255, 0.10);
+    background: white;
+}
+
+/* Icono del proyecto (📘): convertido en badge cuadrado lime */
+#panel-proyectos .proyecto-icono {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: var(--q-lime);
+    color: var(--q-ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+/* Info del proyecto */
+#panel-proyectos .proyecto-info {
+    flex: 1;
+    min-width: 0;
+}
+#panel-proyectos .proyecto-info h3 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.25;
+    color: var(--q-ink);
+    margin: 0 0 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+#panel-proyectos .proyecto-info span {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: rgba(15, 14, 18, 0.5);
+    letter-spacing: 0.02em;
+}
+
+/* Badge de errores en proyecto */
+#panel-proyectos .badge-errores {
+    background: rgba(255, 77, 143, 0.12);
+    color: var(--q-pop);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border: 0;
+}
+
+/* Acciones (botones de añadir/borrar) */
+#panel-proyectos .proyecto-acciones {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+}
+#panel-proyectos .proyecto-añadir-btn,
+#panel-proyectos .proyecto-borrar {
+    background: transparent;
+    border: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    color: rgba(15, 14, 18, 0.5);
+    transition: background 0.15s, color 0.15s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+#panel-proyectos .proyecto-añadir-btn:hover {
+    background: rgba(107, 91, 255, 0.10);
+    color: var(--q-primary);
+}
+#panel-proyectos .proyecto-borrar:hover {
+    background: rgba(255, 77, 143, 0.12);
+    color: var(--q-pop);
+}
+
+/* Estado vacío: Quizy te saluda */
+#panel-proyectos .proyectos-vacio {
+    text-align: center;
+    padding: 36px 16px;
+    font-family: var(--font-sans);
+    color: rgba(15, 14, 18, 0.65);
+}
+#panel-proyectos .proyectos-vacio p {
+    margin: 0 0 6px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+#panel-proyectos .proyectos-vacio p strong {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--q-ink);
+    letter-spacing: -0.015em;
+}
+
+/* Responsive móvil */
+@media (max-width: 640px) {
+    #panel-proyectos {
+        padding: 22px 18px;
+        border-radius: 18px;
+    }
+    #panel-proyectos .proyectos-cabecera {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    #panel-proyectos .proyectos-cabecera h2 {
+        font-size: 24px;
+    }
+    #panel-proyectos .proyectos-cabecera > div {
+        display: flex;
+        gap: 8px;
+    }
+    #panel-proyectos .proyectos-cabecera > div .btn,
+    #panel-proyectos .proyectos-cabecera > div label.btn {
+        flex: 1;
+        text-align: center;
+        justify-content: center;
+    }
+    #panel-proyectos .proyecto-icono {
+        width: 38px;
+        height: 38px;
+        font-size: 20px;
+    }
+}
+
+/* ============================================================
+   PANTALLA DE RESULTADOS · DISEÑO v2 ELECTRIC (estilo editorial)
+   Scoped a #panel-resultados.
+   Inspirado en design-v2/project/screens-2.jsx (ResultsEditorialMobile).
+   ============================================================ */
+
+#panel-resultados {
+    background: var(--q-cream);
+    border-radius: 22px;
+    padding: 32px 28px;
+    box-shadow: 0 8px 28px rgba(15, 14, 18, 0.06);
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+#panel-resultados .resultados-final {
+    text-align: left;
+}
+
+/* Búho/mascota arriba */
+#panel-resultados #buho-resultados {
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+/* Headline contextual ("Excelente", "Bien", etc.) */
+#panel-resultados .nivel,
+#panel-resultados h2#nivelTexto {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: var(--q-ink);
+    margin: 0 0 18px;
+    text-align: center;
+    border: 0;
+}
+
+/* Círculo de puntuación reconvertido a número editorial */
+#panel-resultados .puntuacion-circulo {
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--q-ink);
+    padding: 8px 0 20px;
+    margin: 0 0 24px;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    box-shadow: none;
+}
+#panel-resultados .puntuacion-circulo::before { display: none; }
+#panel-resultados .puntuacion-circulo.circulo-excelente,
+#panel-resultados .puntuacion-circulo.circulo-bien,
+#panel-resultados .puntuacion-circulo.circulo-suspenso {
+    background: transparent;
+}
+#panel-resultados .puntuacion-numero {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(72px, 12vw, 132px);
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    color: var(--q-ink);
+}
+#panel-resultados .puntuacion-circulo.circulo-excelente .puntuacion-numero { color: var(--q-success); }
+#panel-resultados .puntuacion-circulo.circulo-bien .puntuacion-numero { color: var(--q-primary); }
+#panel-resultados .puntuacion-circulo.circulo-suspenso .puntuacion-numero { color: var(--q-pop); }
+
+/* Grid de stats (aciertos, fallos, total) */
+#panel-resultados .resumen-resultado {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    background: white;
+    border: 1px solid rgba(15, 14, 18, 0.06);
+    border-radius: 16px;
+    overflow: hidden;
+    margin: 0 0 24px;
+    text-align: left;
+}
+#panel-resultados .resumen-item {
+    padding: 18px 20px;
+    border-right: 1px solid rgba(15, 14, 18, 0.06);
+    text-align: left;
+}
+#panel-resultados .resumen-item:last-child { border-right: 0; }
+#panel-resultados .resumen-item .etiqueta {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: rgba(15, 14, 18, 0.55);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin: 0 0 6px;
+    font-weight: 500;
+}
+#panel-resultados .resumen-item .valor {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 1;
+    color: var(--q-ink);
+    letter-spacing: -0.02em;
+}
+#panel-resultados .resumen-item:nth-child(1) .valor { color: var(--q-success); }
+#panel-resultados .resumen-item:nth-child(2) .valor { color: var(--q-pop); }
+
+/* Histórico de intentos */
+#panel-resultados #historial-stats {
+    background: white;
+    border: 1px solid rgba(15, 14, 18, 0.06);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin: 0 0 24px;
+}
+
+/* Botonera */
+#panel-resultados .botonera {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 8px;
+}
+#panel-resultados .botonera .btn {
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 14px;
+    background: var(--q-ink);
+    color: var(--q-cream);
+    border: 0;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+#panel-resultados .botonera .btn:hover {
+    transform: translateY(-1px);
+    background: #000;
+}
+#panel-resultados .botonera .btn.btn-secundario {
+    background: transparent;
+    color: rgba(15, 14, 18, 0.65);
+    border: 1px solid rgba(15, 14, 18, 0.15);
+}
+#panel-resultados .botonera .btn.btn-secundario:hover {
+    color: var(--q-ink);
+    border-color: var(--q-ink);
+    background: transparent;
+}
+#panel-resultados .btn-whatsapp {
+    background: #25D366;
+    color: white;
+    border: 0;
+}
+#panel-resultados .btn-whatsapp:hover {
+    background: #1ebe5a;
+    transform: translateY(-1px);
+}
+
+/* Revisión de respuestas */
+#panel-resultados .revision {
+    background: white;
+    border: 1px solid rgba(15, 14, 18, 0.06);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-top: 28px;
+    text-align: left;
+}
+
+/* Responsive móvil */
+@media (max-width: 640px) {
+    #panel-resultados {
+        padding: 24px 18px;
+        border-radius: 18px;
+    }
+    #panel-resultados .puntuacion-numero {
+        font-size: 72px;
+    }
+    #panel-resultados .resumen-resultado {
+        grid-template-columns: 1fr 1fr;
+    }
+    #panel-resultados .resumen-item:nth-child(2) {
+        border-right: 0;
+    }
+    #panel-resultados .resumen-item:nth-child(1),
+    #panel-resultados .resumen-item:nth-child(2) {
+        border-bottom: 1px solid rgba(15, 14, 18, 0.06);
+    }
+    #panel-resultados .botonera {
+        flex-direction: column;
+    }
+    #panel-resultados .botonera .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ============================================================
+   PANTALLA UPLOAD / CARGAR · DISEÑO v2 ELECTRIC
+   Scoped a #panel-cargar.
+   ============================================================ */
+
+#panel-cargar {
+    background: var(--q-cream);
+    border-radius: 22px;
+    padding: 28px 24px;
+    box-shadow: 0 8px 28px rgba(15, 14, 18, 0.06);
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+/* Cada sección (Fuentes / Configuración) */
+#panel-cargar .cargar-seccion {
+    margin-bottom: 22px;
+}
+#panel-cargar .cargar-seccion h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--q-ink);
+    margin: 0 0 16px;
+}
+
+/* Tabs de fuentes */
+#panel-cargar .tabs-entrada {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    border-bottom: 0;
+}
+#panel-cargar .tab-entrada {
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 13px;
+    color: rgba(15, 14, 18, 0.55);
+    background: white;
+    border: 1px solid rgba(15, 14, 18, 0.08);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+#panel-cargar .tab-entrada:hover {
+    color: var(--q-ink);
+    border-color: rgba(15, 14, 18, 0.2);
+}
+#panel-cargar .tab-entrada.activa {
+    background: var(--q-ink);
+    color: var(--q-cream);
+    border-color: var(--q-ink);
+}
+#panel-cargar .tab-entrada.tab-youtube.activa {
+    background: #ff0000;
+    border-color: #ff0000;
+    color: white;
+}
+
+/* Drop zone para archivos */
+#panel-cargar .zona-drop {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 36px 18px;
+    background: white;
+    border: 2px dashed rgba(15, 14, 18, 0.18);
+    border-radius: 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+}
+#panel-cargar .zona-drop:hover {
+    border-color: var(--q-primary);
+    background: rgba(107, 91, 255, 0.04);
+}
+#panel-cargar .zona-drop-icono {
+    font-size: 36px;
+    margin-bottom: 8px;
+}
+#panel-cargar .zona-drop-texto {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 17px;
+    color: var(--q-ink);
+    margin: 0 0 4px;
+    letter-spacing: -0.01em;
+}
+#panel-cargar .zona-drop small {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: rgba(15, 14, 18, 0.5);
+    letter-spacing: 0.04em;
+}
+
+/* Inputs / textarea / selects */
+#panel-cargar input[type="text"],
+#panel-cargar input[type="number"],
+#panel-cargar textarea,
+#panel-cargar select {
+    width: 100%;
+    background: white;
+    border: 1.5px solid rgba(15, 14, 18, 0.08);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    color: var(--q-ink);
+    transition: border-color 0.15s;
+}
+#panel-cargar input[type="text"]:focus,
+#panel-cargar input[type="number"]:focus,
+#panel-cargar textarea:focus,
+#panel-cargar select:focus {
+    outline: none;
+    border-color: var(--q-primary);
+}
+#panel-cargar textarea {
+    min-height: 140px;
+    resize: vertical;
+    font-family: var(--font-sans);
+}
+#panel-cargar label {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--q-ink);
+    display: block;
+    margin-bottom: 6px;
+}
+
+/* Botón añadir genérico */
+#panel-cargar .btn-añadir {
+    background: var(--q-ink);
+    color: var(--q-cream);
+    border: 0;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s;
+}
+#panel-cargar .btn-añadir:hover {
+    transform: translateY(-1px);
+    background: #000;
+}
+
+/* Lista de fuentes añadidas */
+#panel-cargar .fuentes-cabecera {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(15, 14, 18, 0.55);
+    margin: 0 0 8px;
+}
+#panel-cargar .fuentes-lista {
+    background: white;
+    border: 1px solid rgba(15, 14, 18, 0.06);
+    border-radius: 12px;
+    padding: 10px 14px;
+    max-height: 220px;
+    overflow-y: auto;
+}
+#panel-cargar .fuentes-vacio {
+    color: rgba(15, 14, 18, 0.5);
+    font-size: 13px;
+    margin: 4px 0;
+}
+
+/* Banner de edición (añadir más preguntas) */
+#panel-cargar .banner-edicion {
+    background: var(--q-lime);
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border: 0;
+}
+#panel-cargar .banner-edicion-texto {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--q-ink);
+}
+#panel-cargar .banner-edicion-cancel {
+    background: rgba(15, 14, 18, 0.10);
+    color: var(--q-ink);
+    border: 0;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+#panel-cargar .banner-edicion-cancel:hover {
+    background: rgba(15, 14, 18, 0.18);
+}
+
+/* Botón generar (final) */
+#panel-cargar .btn:not(.btn-añadir):not(.banner-edicion-cancel) {
+    padding: 14px 22px;
+    border-radius: 14px;
+    background: var(--q-primary);
+    color: white;
+    border: 0;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s;
+}
+#panel-cargar .btn:not(.btn-añadir):not(.banner-edicion-cancel):hover {
+    transform: translateY(-1px);
+    background: var(--q-primary-deep);
+}
+
+@media (max-width: 640px) {
+    #panel-cargar {
+        padding: 22px 18px;
+        border-radius: 18px;
+    }
+    #panel-cargar .cargar-seccion h3 {
+        font-size: 19px;
+    }
+    #panel-cargar .tabs-entrada {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        scrollbar-width: none;
+    }
+    #panel-cargar .tabs-entrada::-webkit-scrollbar { display: none; }
+    #panel-cargar .tab-entrada {
+        flex-shrink: 0;
+    }
+}
+
+/* ============================================================
+   PANTALLA CONFIG TEST · DISEÑO v2 ELECTRIC
+   Scoped a #panel-inicio.
+   ============================================================ */
+
+#panel-inicio {
+    background: var(--q-cream);
+    border-radius: 22px;
+    padding: 28px 24px;
+    box-shadow: 0 8px 28px rgba(15, 14, 18, 0.06);
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+#panel-inicio .pantalla-inicio h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: var(--q-ink);
+    margin: 0 0 8px;
+    border: 0;
+}
+#panel-inicio .pantalla-inicio p {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    color: rgba(15, 14, 18, 0.65);
+    line-height: 1.5;
+    margin: 0 0 14px;
+}
+#panel-inicio .pantalla-inicio a {
+    color: var(--q-primary) !important;
+    font-weight: 600;
+}
+
+/* Opciones de config en grid */
+#panel-inicio .opciones-config {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 18px 0;
+}
+#panel-inicio .config-item {
+    background: white;
+    border: 1px solid rgba(15, 14, 18, 0.06);
+    border-radius: 14px;
+    padding: 16px 18px;
+    transition: border-color 0.15s;
+}
+#panel-inicio .config-item:hover {
+    border-color: rgba(15, 14, 18, 0.15);
+}
+#panel-inicio .config-item label {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--q-ink);
+    display: block;
+    margin-bottom: 8px;
+}
+#panel-inicio .config-item label span:not([data-i18n]) {
+    color: rgba(15, 14, 18, 0.5);
+    font-weight: 400;
+}
+
+#panel-inicio input,
+#panel-inicio select {
+    width: 100%;
+    background: white;
+    border: 1.5px solid rgba(15, 14, 18, 0.08);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    color: var(--q-ink);
+    transition: border-color 0.15s;
+}
+#panel-inicio input:focus,
+#panel-inicio select:focus {
+    outline: none;
+    border-color: var(--q-primary);
+}
+
+/* Botones rápidos (5, 10, 20, 30, 50, Todas) */
+#panel-inicio .btn-rapido {
+    background: white;
+    color: var(--q-ink);
+    border: 1px solid rgba(15, 14, 18, 0.08);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+#panel-inicio .btn-rapido:hover {
+    background: var(--q-ink);
+    color: var(--q-cream);
+    border-color: var(--q-ink);
+}
+
+/* Toggles (flashcard, temporizador) */
+#panel-inicio .toggle-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: white;
+    border: 1px solid rgba(15, 14, 18, 0.06);
+    border-radius: 12px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--q-ink);
+}
+#panel-inicio .toggle-row input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+    accent-color: var(--q-primary);
+}
+#panel-inicio .toggle-row input[type="number"] {
+    width: 60px;
+    padding: 4px 8px;
+    font-size: 13px;
+}
+
+/* Botón principal "Empezar test" */
+#panel-inicio .btn {
+    background: var(--q-primary);
+    color: white;
+    border: 0;
+    padding: 14px 28px;
+    border-radius: 14px;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s;
+    width: 100%;
+    margin-top: 12px;
+}
+#panel-inicio .btn:hover {
+    transform: translateY(-1px);
+    background: var(--q-primary-deep);
+}
+
+@media (max-width: 640px) {
+    #panel-inicio {
+        padding: 22px 18px;
+        border-radius: 18px;
+    }
+    #panel-inicio .opciones-config {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================================
+   ESTADO DE CARGA · DISEÑO v2 ELECTRIC
+   ============================================================ */
+
+#estadoCarga {
+    background: rgba(15, 14, 18, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+#estadoCarga p,
+#estadoCarga #estadoCargaTexto {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--q-cream);
+    margin: 16px 0 6px;
+    letter-spacing: -0.01em;
+}
+#estadoCarga small {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: rgba(245, 242, 234, 0.6);
+    letter-spacing: 0.04em;
+}
+#estadoCarga .spinner {
+    border-top-color: var(--q-lime);
+}
+
+/* ============================================================
+   FONDO DE PÁGINA + HEADER · DISEÑO v2 ELECTRIC
+   ============================================================ */
+
+body {
+    background: var(--q-cream-2) !important;
+    color: var(--q-ink);
+    font-family: var(--font-sans) !important;
+}
+
+.contenedor {
+    background: transparent !important;
+    padding: 24px 16px !important;
+    box-shadow: none !important;
+}
+
+/* Header v2: tipografía display, sin gradientes */
+header {
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 32px 0 28px !important;
+    text-align: left !important;
+    border-bottom: 1px solid rgba(15, 14, 18, 0.08) !important;
+    margin-bottom: 20px !important;
+    position: relative;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+header h1 {
+    font-family: var(--font-display) !important;
+    font-weight: 700 !important;
+    font-size: clamp(28px, 4vw, 42px) !important;
+    line-height: 1 !important;
+    letter-spacing: -0.025em !important;
+    color: var(--q-ink) !important;
+    margin: 0 !important;
+    text-shadow: none !important;
+}
+
+header p {
+    font-family: var(--font-sans) !important;
+    font-size: 14px !important;
+    color: rgba(15, 14, 18, 0.6) !important;
+    margin: 8px 0 0 !important;
+    text-shadow: none !important;
+    font-weight: 500;
+}
+
+.header-home {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    cursor: pointer;
+}
+
+.header-emoji {
+    font-size: 24px !important;
+    margin: 0 !important;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--q-lime);
+    box-shadow: inset 0 0 0 4px var(--q-primary);
+    display: inline-block;
+    line-height: 36px;
+    text-align: center;
+    color: transparent;
+}
+
+/* Banderas idioma: chips minimal en top-right */
+.banderas-idioma {
+    position: absolute !important;
+    top: 32px !important;
+    right: 0 !important;
+    display: flex !important;
+    gap: 4px !important;
+    background: white !important;
+    padding: 4px !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(15, 14, 18, 0.08) !important;
+}
+.banderas-idioma .bandera {
+    background: transparent !important;
+    border: 0 !important;
+    padding: 4px !important;
+    border-radius: 999px !important;
+    opacity: 0.45;
+    transition: opacity 0.15s;
+    cursor: pointer;
+}
+.banderas-idioma .bandera:hover { opacity: 0.85; }
+.banderas-idioma .bandera.activa {
+    opacity: 1 !important;
+    background: rgba(15, 14, 18, 0.06) !important;
+}
+.banderas-idioma .bandera img {
+    display: block;
+    border-radius: 999px;
+    width: 22px !important;
+    height: 22px !important;
+    object-fit: cover;
+}
+
+/* Botón instalar PWA: integrado con el header */
+.btn-instalar-pwa {
+    position: absolute !important;
+    bottom: 14px !important;
+    right: 0 !important;
+    background: var(--q-ink) !important;
+    color: var(--q-cream) !important;
+    border: 0 !important;
+    padding: 8px 14px !important;
+    border-radius: 999px !important;
+    font-family: var(--font-mono) !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+.btn-instalar-pwa:hover {
+    background: #000 !important;
+}
+
+@media (max-width: 640px) {
+    header {
+        padding: 24px 0 22px !important;
+    }
+    .banderas-idioma {
+        top: 22px !important;
+    }
+    .banderas-idioma .bandera img {
+        width: 18px !important;
+        height: 18px !important;
+    }
+    .contenedor {
+        padding: 12px 8px !important;
+    }
+}
+
