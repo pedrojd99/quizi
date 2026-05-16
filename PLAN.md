@@ -29,15 +29,49 @@
 
 ### Competidores y posicionamiento
 
-| App | Lo que hace | Por qué no son Quizy |
-|---|---|---|
-| Quizizz | Tests en clase, gamificados | Profesor crea preguntas a mano. Quizy las genera con IA |
-| Kahoot | Quiz competitivos en aula | Misma limitación, foco aula presencial |
-| Quizlet | Flashcards y tests | Comunidad, no genera nada, no es viral |
-| Brainly | Resuelve dudas | No es de tests |
-| ChatGPT | Genera tests si lo pides | No es producto, no tiene clases, no es viral |
+| App | Lo que hace | Tamaño / valoración | Por qué no son Quizy |
+|---|---|---|---|
+| **Knowunity** | App alemana de estudio + IA homework solver + comunidad de estudiantes que comparten apuntes | 10M+ descargas · 4,6★ · 117K reviews | Foco en compartir apuntes y resolver dudas. No genera tests desde apuntes propios. |
+| **Quizlet** | Plataforma histórica de flashcards + 8 modos de estudio + biblioteca pública | 60M+ usuarios · 4,6★ · 888K reviews | Tests genéricos creados a mano por la comunidad. IA reciente, no es su core. |
+| **Quizify AI** | Generador de tests desde PDF con IA (competidor directo) | 100K+ descargas · 3,8★ · 491 reviews | Calidad cuestionable (3,8★), sin clases, sin sistema social. |
+| Quizizz | Tests en clase, gamificados | Popular en aulas | Profesor crea preguntas a mano |
+| Kahoot | Quiz competitivos en aula | Popular en aulas | Misma limitación, foco aula presencial |
+| Brainly | Resuelve dudas concretas | Comunidad de Q&A | No es de tests |
+| ChatGPT | Genera tests si lo pides | Genérico | No es producto, no tiene clases, no es viral |
 
 **Hueco que ocupa Quizy:** "el único que genera tests automáticos DE TUS APUNTES y tu clase compite contigo".
+
+### 2.1 Aprendizajes clave de los líderes
+
+**De Knowunity (10M descargas):**
+- Crecimiento brutal en TikTok/Instagram con vídeos cortos de la app en acción. Marketing de contenidos en redes sociales es lo que les llevó de 0 a 10M usuarios en pocos años.
+- Streak diario y gamificación ligera mantienen retención
+- Comunidad: seguir a otros estudiantes, ver sus apuntes — efecto red real
+- AI homework helper: subes foto del ejercicio, te explica paso a paso
+- Free tier muy generoso, Premium (~5-10€/mes) da IA ilimitada
+- Expansión geográfica gradual: empezaron en Alemania, luego Italia, España, UK
+- Han levantado ~40M€ de inversión total
+
+**De Quizlet (60M+ usuarios, líder histórico):**
+- **Biblioteca pública de tests**: cualquiera publica uno, otros lo encuentran. Genera tráfico SEO enorme ("test biología 4 ESO" → Quizlet ranquea). Esto es lo que hizo Quizlet imparable.
+- **8 modos de estudio** sobre el mismo material: Flashcards, Learn, Write, Spell, Test, Match, Gravity, Live. Diversifica la experiencia y triplica el tiempo en app.
+- Integraciones con LMS escolares (Google Classroom, Canvas) — venta a institutos
+- Quizlet Plus a 47,88$/año (~44€) demuestra que estudiantes SÍ pagan a ese precio
+- "Magic Notes" (resúmenes IA) y "Q-Chat" (tutor IA) son sus features Premium recientes
+
+**De Quizify AI (competidor directo, mediocre):**
+- 3,8 estrellas con solo 491 reviews tras 100K descargas → mucha gente prueba y abandona
+- Está sirviendo de canario: el mercado existe (gente busca tests-desde-PDF con IA) pero el producto no convence
+- Quizy puede comerse este mercado simplemente siendo mejor: calidad de preguntas + UX moderno + sistema de clases
+
+### 2.2 Lo que ESTAS apps nos dicen del mercado
+
+1. **Hay mercado MASIVO.** Knowunity tiene 10M usuarios solo en Europa joven. Quizlet 60M globales.
+2. **Los estudiantes SÍ pagan.** Quizlet Plus a 44€/año funciona desde hace años.
+3. **La distribución es por redes sociales.** TikTok/Instagram con vídeos cortos es el canal #1 para captar estudiantes hoy.
+4. **La biblioteca pública es ineludible.** Todos los líderes (Quizlet, Knowunity) tienen contenido generado por usuarios indexable.
+5. **Múltiples modos de estudio** son lo que hace Quizlet pegajosa — no basta con "test".
+6. **El competidor directo (Quizify AI) es flojo.** La oportunidad está abierta para una app de generación PDF→quiz que sí cuide la calidad y el social.
 
 ---
 
@@ -61,6 +95,18 @@
 - Mejorar calidad de las preguntas IA (revisar el prompt, validar antes de mostrar)
 - Modo oscuro
 - Accesibilidad (ARIA labels reales, navegación por teclado completa, lectores de pantalla)
+- **Adoptar el sistema visual del nuevo diseño (paper-editorial + jade + Instrument Serif)** — ya implementado en `Landing.html`, `Create.html`, `Test.html` de la rama desarrollo
+
+**Múltiples modos de estudio sobre el mismo material (inspirado en Quizlet, Fase 4 del roadmap):**
+El test no puede ser el único modo. Quizlet tiene 8 modos y eso es lo que hace que la gente vuelva. Para Quizy v1 nos quedamos con estos 5:
+- **Test** (ya existe) — examen formal con puntuación
+- **Flashcards** (ya existe, pulir) — tarjetas que volteas
+- **Learn mode** (NUEVO) — algoritmo que prioriza las preguntas que fallas. Empieza con MCQ, sube a escribir respuesta completa cuando dominas
+- **Write mode** (NUEVO) — escribes la respuesta a mano (texto libre). Ideal para definiciones
+- **Match game** (NUEVO) — arrastrar para emparejar concepto-definición, contrarreloj. Muy adictivo
+- **Speed quiz** (NUEVO) — modo contrarreloj con preguntas relámpago. Para grupos en clase
+
+Cada modo se construye sobre las mismas preguntas generadas por la IA — solo cambia el rendering. Esto multiplica el tiempo en app sin multiplicar el coste de IA.
 
 ### 3.2 Sistema de clases (NUEVO — el núcleo del producto)
 
@@ -135,6 +181,33 @@ Las siete pantallas clave (basadas en el sistema que ya diseñamos):
 **Para qué NO se necesitan:**
 - Hacer el primer test (entry sin fricción)
 - Unirse a una clase efímera por código (modo invitado, 24h)
+
+### 3.5 Biblioteca pública y Tutor IA (NUEVO — inspirado en Quizlet y Knowunity)
+
+Sin esto, Quizy es solo un generador. Con esto, Quizy es una plataforma.
+
+**Biblioteca pública de tests:**
+- Cualquier usuario puede publicar uno de sus tests a la biblioteca pública (opcional, opt-in)
+- Los demás usuarios buscan por asignatura, nivel, idioma — encuentran tests ya hechos
+- Cada test tiene autor, número de veces realizado, valoración media, fecha
+- Sistema de likes/guardar favoritos
+- **Este es el motor SEO**: cada test público es una URL indexable en Google
+  - Ejemplo: `quizy.app/biblioteca/biologia-4-eso/fotosintesis-flujo-energia`
+  - Cuando alguien busque "test fotosíntesis 4 ESO" → llega a Quizy → hace el test → considera registrarse
+- Moderación: reportar contenido inadecuado, revisión IA antes de publicación
+- Para profesores premium: marcar tests como "verificados" (signo de confianza)
+
+**Tutor IA estilo "homework helper" (Knowunity):**
+- Foto del ejercicio → IA lo lee y explica paso a paso
+- Chat continuación: "explícame con otro ejemplo", "¿y si fuese...?", "no entiendo esto"
+- Diferente a la generación de tests: aquí no creas test, resuelves dudas
+- **Feature Premium** por excelencia: cara para nosotros (cada consulta = llamada a Claude), valor enorme para estudiante
+- Limitar: 3 consultas/día en Estudiante, ilimitado en Premium
+
+**Magic Notes (resúmenes IA):**
+- Sube tus apuntes desordenados, IA te devuelve un resumen estructurado
+- También Premium (Quizlet lo cobra como feature destacada)
+- Puede generar luego un test automático sobre ese resumen → loop perfecto
 
 ---
 
