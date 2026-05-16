@@ -696,7 +696,7 @@ function Topbar({ current, total, elapsed, immediate, setImmediate, onMenu }) {
         <div className="progress-fill" style={{width: `${(current/total)*100}%`}} />
       </div>
       <div className="topbar">
-        <a href="index.html" className="brand">
+        <a href="Landing.html" className="brand">
           <span className="dot" /> Quiz<em>y</em>
         </a>
         <div className="top-meta">
@@ -1091,7 +1091,7 @@ function App() {
             setElapsed(0);
             setFinished(false);
           }}
-          onExit={() => { window.location.href = 'index.html'; }}
+          onExit={() => { window.location.href = 'Landing.html'; }}
         />
       </div>
     );
@@ -1123,7 +1123,7 @@ function App() {
       {showAbandon && (
         <AbandonModal
           onClose={() => setShowAbandon(false)}
-          onAbandon={() => { window.location.href = 'index.html'; }}
+          onAbandon={() => { window.location.href = 'Landing.html'; }}
         />
       )}
     </div>
