@@ -26,6 +26,47 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     input, textarea, select { transition: border-color 0.2s; }
+
+/* ============================================================
+   Accesibilidad basica (anadido tras refactor 2026-05-16)
+   ============================================================ */
+
+/* Focus visible solo para navegacion con teclado, no con raton */
+*:focus { outline: none; }
+*:focus-visible {
+    outline: 3px solid var(--q-primary, #6B5BFF);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* Skip link para usuarios de lectores de pantalla y teclado */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 0;
+    background: var(--q-ink, #0F0E12);
+    color: var(--q-cream, #FAF7F0);
+    padding: 12px 20px;
+    border-radius: 0 0 8px 0;
+    z-index: 10000;
+    font-weight: 600;
+    text-decoration: none;
+    transition: top 0.2s;
+}
+.skip-link:focus {
+    top: 0;
+}
+
+/* Respeta a usuarios con sensibilidad al movimiento */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
     body {
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         background: linear-gradient(135deg, #0ea5e9 0%, #0d9488 100%);
