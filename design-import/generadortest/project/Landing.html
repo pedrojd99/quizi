@@ -1,0 +1,1235 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Quizy — Convierte tus apuntes en tests en 30 segundos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f4efe2;
+    --paper-2: #ebe4d2;
+    --ink: #16140f;
+    --ink-2: #4a463d;
+    --ink-3: #8a8576;
+    --rule: #d8cfb8;
+    --rule-2: #e6dfca;
+    --card: #ffffff;
+    --jade: #0a8f7a;
+    --jade-deep: #0b6a5b;
+    --jade-soft: #d9efe8;
+    --hl: #fde047;            /* highlighter yellow */
+    --hl-2: #facc15;
+    --coral: #e85d5d;
+    --serif: "Instrument Serif", "Times New Roman", serif;
+    --sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; }
+
+  /* paper grain overlay */
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background-image:
+      radial-gradient(circle at 13% 8%, rgba(0,0,0,0.025) 0 1px, transparent 1.5px),
+      radial-gradient(circle at 64% 71%, rgba(0,0,0,0.02) 0 1px, transparent 1.5px),
+      radial-gradient(circle at 88% 22%, rgba(0,0,0,0.022) 0 1px, transparent 1.5px);
+    background-size: 200px 200px, 240px 240px, 180px 180px;
+    opacity: 0.7;
+  }
+
+  .wrap {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 40px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ───────────── NAV ───────────── */
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .brand {
+    display: flex; align-items: baseline; gap: 8px;
+    font-family: var(--serif);
+    font-size: 32px;
+    letter-spacing: -0.01em;
+  }
+  .brand .dot {
+    display: inline-block;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--jade);
+    transform: translateY(-2px);
+  }
+  .brand em {
+    font-style: italic;
+    color: var(--jade);
+  }
+  .nav-links {
+    display: flex; gap: 36px;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-right { display: flex; align-items: center; gap: 14px; }
+  .lang-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 12px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    font-size: 13px;
+    background: rgba(255,255,255,0.4);
+  }
+  .lang-chip .flag {
+    width: 16px; height: 12px; border-radius: 2px;
+    background: linear-gradient(180deg,#aa151b 33%,#f1bf00 33% 66%, #aa151b 66%);
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 18px;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 14px;
+    border: 1px solid transparent;
+    transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .btn-primary:hover { transform: translateY(-1px); background: var(--jade-deep); }
+  .btn-jade { background: var(--jade); color: #fff; }
+  .btn-jade:hover { background: var(--jade-deep); transform: translateY(-1px); }
+  .btn-ghost { border-color: var(--ink); color: var(--ink); }
+  .btn-ghost:hover { background: var(--ink); color: var(--paper); }
+  .btn-lg { padding: 16px 26px; font-size: 16px; }
+  .btn .arrow { transition: transform .2s ease; }
+  .btn:hover .arrow { transform: translateX(3px); }
+
+  /* ───────────── HERO ───────────── */
+  .hero {
+    padding: 80px 0 96px;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--jade-deep);
+    margin-bottom: 28px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 28px; height: 1px;
+    background: var(--jade-deep);
+  }
+  h1.hero-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(48px, 6.2vw, 86px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin: 0 0 28px;
+    color: var(--ink);
+  }
+  h1.hero-title em {
+    font-style: italic;
+    color: var(--jade);
+  }
+  .mark {
+    background-image: linear-gradient(180deg, transparent 58%, var(--hl) 58%, var(--hl) 94%, transparent 94%);
+    padding: 0 .08em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  .hero-sub {
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    max-width: 520px;
+    margin: 0 0 36px;
+  }
+  .hero-cta {
+    display: flex; gap: 14px; align-items: center;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+  .hero-meta {
+    display: flex; gap: 18px;
+    font-size: 13px;
+    color: var(--ink-3);
+    align-items: center;
+  }
+  .hero-meta .pip {
+    width: 4px; height: 4px; border-radius: 50%;
+    background: var(--ink-3);
+  }
+  .hero-meta strong { color: var(--ink-2); font-weight: 500; }
+
+  /* hero composition */
+  .stage {
+    position: relative;
+    aspect-ratio: 1/1.05;
+    width: 100%;
+  }
+  .stage > * {
+    position: absolute;
+    box-shadow: 0 30px 60px -30px rgba(0,0,0,0.25), 0 4px 12px -4px rgba(0,0,0,0.08);
+  }
+
+  /* input papers */
+  .input-card {
+    background: var(--card);
+    border-radius: 8px;
+    padding: 14px 16px;
+    border: 1px solid var(--rule-2);
+    display: flex; flex-direction: column; gap: 8px;
+    font-size: 13px;
+  }
+  .input-card .file-row {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .input-card .ico {
+    width: 28px; height: 34px;
+    border-radius: 3px;
+    display: grid; place-items: center;
+    font-size: 9px;
+    font-family: var(--mono);
+    color: #fff;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .ico.pdf { background: #d24a3d; }
+  .ico.yt  { background: #ff0033; }
+  .ico.web { background: var(--ink); }
+  .input-card .lines { display: flex; flex-direction: column; gap: 5px; }
+  .input-card .lines span {
+    height: 5px;
+    background: var(--rule-2);
+    border-radius: 2px;
+    display: block;
+  }
+  .input-card .meta { color: var(--ink-3); font-size: 11px; }
+
+  .input-pdf {
+    top: 4%; left: 0;
+    width: 56%;
+    transform: rotate(-3.5deg);
+  }
+  .input-yt {
+    bottom: 8%; left: 4%;
+    width: 50%;
+    transform: rotate(2deg);
+    z-index: 2;
+  }
+  .yt-thumb {
+    width: 100%;
+    aspect-ratio: 16/9;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #1a1a1a 0%, #3a2a2a 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .yt-thumb::after {
+    content: "▶";
+    position: absolute;
+    inset: 0;
+    display: grid; place-items: center;
+    color: #fff;
+    font-size: 22px;
+  }
+  .yt-thumb::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 30% 40%, rgba(255,200,150,0.4) 0 80px, transparent 100px),
+      radial-gradient(circle at 70% 60%, rgba(100,180,255,0.3) 0 60px, transparent 80px);
+  }
+
+  /* big arrow */
+  .flow-arrow {
+    position: absolute;
+    top: 40%;
+    left: 38%;
+    width: 30%;
+    z-index: 1;
+    color: var(--jade);
+    box-shadow: none !important;
+  }
+
+  /* Question card (main output) */
+  .qcard {
+    top: 12%;
+    right: -4%;
+    width: 70%;
+    background: var(--card);
+    border-radius: 14px;
+    border: 1px solid var(--rule-2);
+    overflow: hidden;
+    transform: rotate(2.5deg);
+    z-index: 3;
+  }
+  .qcard-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--rule-2);
+    font-size: 12px;
+    color: var(--ink-3);
+    font-family: var(--mono);
+  }
+  .qcard-bar .pill {
+    background: var(--jade-soft);
+    color: var(--jade-deep);
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .qcard-body { padding: 22px 20px 18px; }
+  .qcard-q {
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1.25;
+    margin: 0 0 18px;
+    color: var(--ink);
+  }
+  .opt {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 14px;
+    border-radius: 9px;
+    border: 1px solid var(--rule-2);
+    font-size: 14px;
+    margin-bottom: 8px;
+    background: #fff;
+  }
+  .opt .key {
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    background: var(--paper);
+    display: grid; place-items: center;
+    font-family: var(--mono); font-size: 11px;
+    color: var(--ink-2);
+  }
+  .opt.correct {
+    border-color: var(--jade);
+    background: var(--jade-soft);
+  }
+  .opt.correct .key { background: var(--jade); color: #fff; }
+  .opt.correct .label {
+    background-image: linear-gradient(180deg, transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%);
+  }
+  .opt .check {
+    margin-left: auto;
+    color: var(--jade);
+    font-weight: 700;
+  }
+  .qcard-foot {
+    padding: 12px 20px 16px;
+    border-top: 1px solid var(--rule-2);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+  .qcard-foot .btn-mini {
+    background: var(--ink); color: var(--paper);
+    padding: 8px 14px; border-radius: 999px;
+    font-size: 12px; font-weight: 500;
+  }
+
+  /* floating chips */
+  .chip {
+    position: absolute;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-family: var(--mono);
+    display: inline-flex; align-items: center; gap: 8px;
+    z-index: 4;
+    box-shadow: 0 10px 25px -8px rgba(0,0,0,0.25);
+  }
+  .chip.lime { background: var(--hl); color: var(--ink); }
+  .chip.jade { background: var(--jade); color: #fff; }
+  .chip .blink {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: currentColor;
+    opacity: 0.8;
+    animation: blink 1.6s infinite;
+  }
+  @keyframes blink { 0%,100% { opacity:.85 } 50% { opacity:.2 } }
+
+  .chip-time {
+    top: 4%;
+    right: 6%;
+    transform: rotate(4deg);
+  }
+  .chip-count {
+    bottom: 14%;
+    right: 2%;
+    transform: rotate(-3deg);
+  }
+
+  /* ───────────── TRUST STRIP ───────────── */
+  .trust {
+    padding: 36px 0 28px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    gap: 56px;
+    color: var(--ink-3);
+    font-size: 13px;
+    flex-wrap: wrap;
+  }
+  .trust .label {
+    font-family: var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 11px;
+  }
+  .formats {
+    display: flex; gap: 28px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .fmt {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  .fmt .badge {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: #fff;
+    padding: 3px 5px;
+    border-radius: 3px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .b-pdf  { background: #d24a3d; }
+  .b-docx { background: #2b579a; }
+  .b-pptx { background: #d24726; }
+  .b-txt  { background: var(--ink); }
+  .b-web  { background: #4b5563; }
+  .b-img  { background: #7c3aed; }
+  .b-yt   { background: #ff0033; }
+
+  /* ───────────── SECTION HEADERS ───────────── */
+  section { padding: 110px 0; position: relative; z-index: 2; }
+  .section-eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 18px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-eyebrow .num {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+  }
+  h2.section-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(38px, 4.8vw, 68px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0 0 24px;
+    max-width: 900px;
+  }
+  h2.section-title em { font-style: italic; color: var(--jade); }
+  .section-sub {
+    font-size: 18px;
+    color: var(--ink-2);
+    max-width: 620px;
+    margin: 0 0 56px;
+  }
+
+  /* ───────────── SOURCES ───────────── */
+  .sources-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+  .src {
+    background: var(--card);
+    border: 1px solid var(--rule-2);
+    border-radius: 14px;
+    padding: 26px 22px 22px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .2s ease, box-shadow .2s ease;
+    min-height: 220px;
+    display: flex; flex-direction: column;
+  }
+  .src:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -20px rgba(0,0,0,0.18);
+  }
+  .src .src-ico {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: grid; place-items: center;
+    font-size: 18px;
+    margin-bottom: 14px;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .src h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 26px;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+  .src p {
+    margin: 0;
+    color: var(--ink-3);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .src .tag {
+    margin-top: auto;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-3);
+    padding-top: 14px;
+    letter-spacing: 0.04em;
+  }
+  .src.feature {
+    grid-column: span 2;
+    background: linear-gradient(135deg, var(--ink) 0%, #2b2820 100%);
+    color: #fff;
+  }
+  .src.feature h3 { color: #fff; }
+  .src.feature p { color: rgba(255,255,255,0.7); }
+  .src.feature .src-ico { background: rgba(255,255,255,0.1); color: #fff; }
+  .src.feature .tag { color: rgba(255,255,255,0.5); }
+  .src.feature .yt-mock {
+    margin-top: 16px;
+    aspect-ratio: 16/7;
+    border-radius: 8px;
+    background:
+      linear-gradient(135deg, rgba(255,0,51,0.3) 0%, rgba(255,0,51,0) 50%),
+      #1a1a1a;
+    position: relative;
+    overflow: hidden;
+  }
+  .src.feature .yt-mock::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 30% 50%, rgba(255,255,255,0.08) 0 30%, transparent 50%);
+  }
+  .src.feature .yt-mock::after {
+    content: "▶  Vídeo de YouTube · 12:34";
+    position: absolute;
+    bottom: 10px; left: 12px;
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.02em;
+  }
+
+  /* ───────────── HOW IT WORKS ───────────── */
+  .how-bg {
+    background: var(--ink);
+    color: #fff;
+    margin: 0 -40px;
+    padding: 110px 40px;
+    border-radius: 0;
+  }
+  .how-bg .section-eyebrow { color: #facc15; }
+  .how-bg .section-eyebrow .num { background: var(--hl); color: var(--ink); }
+  .how-bg h2.section-title { color: #fff; }
+  .how-bg h2.section-title em { color: var(--hl); font-style: italic; }
+  .how-bg .section-sub { color: rgba(255,255,255,0.6); }
+  .steps {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    margin-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+  .step {
+    padding: 36px 32px 36px 0;
+    border-right: 1px solid rgba(255,255,255,0.12);
+    position: relative;
+  }
+  .step:last-child { border-right: none; }
+  .step:not(:first-child) { padding-left: 32px; }
+  .step .step-num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 76px;
+    line-height: 1;
+    color: var(--hl);
+    margin-bottom: 18px;
+  }
+  .step h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 30px;
+    line-height: 1.15;
+    margin: 0 0 12px;
+  }
+  .step p {
+    color: rgba(255,255,255,0.65);
+    font-size: 15px;
+    line-height: 1.55;
+    margin: 0 0 18px;
+    max-width: 320px;
+  }
+  .step .step-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--hl);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .step .step-meta::before { content: "⏱"; font-size: 13px; }
+
+  /* ───────────── EXAMPLE / DEMO ───────────── */
+  .demo {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .demo-card {
+    background: var(--card);
+    border: 1px solid var(--rule-2);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 40px 80px -40px rgba(0,0,0,0.25);
+  }
+  .demo-card-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 22px;
+    border-bottom: 1px solid var(--rule-2);
+    background: var(--paper-2);
+  }
+  .demo-card-bar .meta {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .demo-card-bar .progress-track {
+    flex: 1;
+    margin: 0 18px;
+    height: 5px;
+    background: rgba(0,0,0,0.08);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .demo-card-bar .progress-fill {
+    width: 30%;
+    height: 100%;
+    background: var(--jade);
+    border-radius: 999px;
+  }
+  .demo-card-bar .timer {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--coral);
+  }
+  .demo-card-body { padding: 36px 36px 28px; }
+  .demo-card-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--jade-soft);
+    color: var(--jade-deep);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-family: var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 16px;
+  }
+  .demo-card-q {
+    font-family: var(--serif);
+    font-size: 30px;
+    line-height: 1.25;
+    margin: 0 0 24px;
+  }
+  .demo-opts { display: flex; flex-direction: column; gap: 10px; }
+  .demo-opt {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 18px;
+    border: 1px solid var(--rule-2);
+    border-radius: 12px;
+    font-size: 15px;
+    background: #fff;
+    transition: border-color .15s;
+  }
+  .demo-opt .key {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--paper);
+    display: grid; place-items: center;
+    font-family: var(--mono); font-size: 12px;
+    color: var(--ink-2);
+  }
+  .demo-opt.correct {
+    border-color: var(--jade);
+    background: var(--jade-soft);
+  }
+  .demo-opt.correct .key { background: var(--jade); color: #fff; }
+  .demo-opt.correct .label .mark { background-image: linear-gradient(180deg, transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%); }
+  .demo-opt.correct::after {
+    content: "+1";
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--jade-deep);
+  }
+  .demo-card-foot {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 36px 22px;
+    border-top: 1px solid var(--rule-2);
+  }
+  .demo-card-foot .stats {
+    display: flex; gap: 22px;
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+  .demo-card-foot .stats b { color: var(--ink); font-weight: 500; }
+
+  .demo h2 { margin-bottom: 24px; }
+  .demo .demo-points { margin: 28px 0 36px; }
+  .demo .demo-points li {
+    list-style: none;
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--rule);
+    display: flex;
+    gap: 14px;
+    font-size: 15px;
+  }
+  .demo .demo-points li:first-child { padding-top: 0; }
+  .demo .demo-points li b {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--jade-deep);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+    width: 50px;
+    padding-top: 2px;
+  }
+
+  /* ───────────── FEATURES GRID ───────────── */
+  .features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--rule);
+    border-left: 1px solid var(--rule);
+  }
+  .feat {
+    padding: 32px 30px;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    background: transparent;
+  }
+  .feat .feat-ico {
+    width: 36px; height: 36px;
+    display: grid; place-items: center;
+    margin-bottom: 18px;
+    color: var(--jade-deep);
+    font-size: 22px;
+  }
+  .feat h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 24px;
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+  }
+  .feat p {
+    color: var(--ink-3);
+    font-size: 14px;
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  /* ───────────── CTA FOOTER ───────────── */
+  .cta {
+    text-align: center;
+    padding: 140px 0;
+    position: relative;
+  }
+  .cta h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(48px, 6.4vw, 92px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin: 0 auto 22px;
+    max-width: 14ch;
+  }
+  .cta h2 em { color: var(--jade); font-style: italic; }
+  .cta p {
+    font-size: 18px;
+    color: var(--ink-2);
+    max-width: 540px;
+    margin: 0 auto 36px;
+  }
+  .cta .cta-row {
+    display: flex; gap: 16px; justify-content: center;
+    flex-wrap: wrap;
+  }
+  .cta .install-hint {
+    margin-top: 28px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-3);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ───────────── FOOTER ───────────── */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 36px 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--ink-3);
+    font-size: 13px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  footer .links { display: flex; gap: 24px; }
+  footer .links a:hover { color: var(--ink); }
+
+  /* ───────────── responsive ───────────── */
+  @media (max-width: 1000px) {
+    .hero { grid-template-columns: 1fr; gap: 60px; padding: 60px 0 80px; }
+    .stage { max-width: 520px; margin: 0 auto; }
+    .sources-grid { grid-template-columns: repeat(2, 1fr); }
+    .src.feature { grid-column: span 2; }
+    .steps { grid-template-columns: 1fr; }
+    .step { padding: 28px 0; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .demo { grid-template-columns: 1fr; gap: 50px; }
+    .features { grid-template-columns: repeat(2, 1fr); }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 22px; }
+    .how-bg { margin: 0 -22px; padding: 80px 22px; }
+    .sources-grid { grid-template-columns: 1fr; }
+    .src.feature { grid-column: auto; }
+    .features { grid-template-columns: 1fr; }
+    .trust { gap: 18px; }
+    .formats { gap: 14px; }
+    .chip { font-size: 10px; padding: 6px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- NAV -->
+  <nav class="nav" aria-label="Principal">
+    <div class="brand">
+      <span class="dot" aria-hidden="true"></span>
+      <span>Quiz<em>y</em></span>
+    </div>
+    <div class="nav-links">
+      <a href="#fuentes">¿Cómo funciona?</a>
+      <a href="#funciones">Funciones</a>
+      <a href="#">Para profes</a>
+      <a href="#">Iniciar sesión</a>
+    </div>
+    <div class="nav-right">
+      <span class="lang-chip" title="Idioma de la interfaz">
+        <span class="flag" aria-hidden="true"></span> ES
+      </span>
+      <a class="btn btn-jade" href="Create.html">Crear test <span class="arrow">→</span></a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-text">
+      <div class="eyebrow">Generador de tests · v3</div>
+      <h1 class="hero-title">
+        Convierte tus apuntes en <em>tests</em><br/>
+        en <span class="mark">30 segundos</span>.
+      </h1>
+      <p class="hero-sub">
+        Sube un PDF, pega un enlace o tira un vídeo de YouTube. La IA te genera el test.
+        Tú te juegas el aprobado con preguntas hechas <em>a tu medida</em>.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="Create.html">Crear mi primer test <span class="arrow">→</span></a>
+        <a class="btn btn-ghost btn-lg" href="Create.html?sample=1">Probar ejemplo · Flexibilidad 3º ESO</a>
+      </div>
+      <div class="hero-meta">
+        <span><strong>Gratis</strong> · sin registro</span>
+        <span class="pip" aria-hidden="true"></span>
+        <span>Instalable como <strong>app</strong></span>
+        <span class="pip" aria-hidden="true"></span>
+        <span>6 idiomas · modo <strong>bilingüe</strong></span>
+      </div>
+    </div>
+
+    <!-- HERO STAGE: inputs → question card -->
+    <div class="stage" aria-hidden="true">
+
+      <!-- input: PDF -->
+      <div class="input-card input-pdf">
+        <div class="file-row">
+          <div class="ico pdf">PDF</div>
+          <div style="flex:1">
+            <div style="font-weight:500">Tema 4 — Flexibilidad.pdf</div>
+            <div class="meta">24 páginas · 2,1 MB</div>
+          </div>
+        </div>
+        <div class="lines">
+          <span style="width:90%"></span>
+          <span style="width:78%"></span>
+          <span style="width:84%"></span>
+          <span style="width:60%"></span>
+        </div>
+      </div>
+
+      <!-- input: YouTube -->
+      <div class="input-card input-yt">
+        <div class="yt-thumb"></div>
+        <div class="file-row" style="margin-top:2px">
+          <div class="ico yt">YT</div>
+          <div style="flex:1">
+            <div style="font-weight:500;font-size:12px">"Estiramientos para la ESO"</div>
+            <div class="meta">12:34 · subtítulos ES</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- arrow -->
+      <svg class="flow-arrow" viewBox="0 0 200 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5 30 C 60 5, 130 55, 192 30" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 6"/>
+        <path d="M185 22 L195 30 L185 38" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+
+      <!-- chips -->
+      <div class="chip chip-time lime"><span class="blink"></span> 30 preguntas en 27 s</div>
+      <div class="chip chip-count jade">Multiple choice · V/F · huecos</div>
+
+      <!-- Question card OUT -->
+      <div class="qcard">
+        <div class="qcard-bar">
+          <span>Pregunta 3 / 10</span>
+          <span class="pill">Opción múltiple</span>
+        </div>
+        <div class="qcard-body">
+          <p class="qcard-q">¿Qué tipo de flexibilidad implica un movimiento <em>controlado</em> por el propio alumno?</p>
+          <div class="opt"><span class="key">A</span><span class="label">Flexibilidad pasiva</span></div>
+          <div class="opt correct">
+            <span class="key">B</span>
+            <span class="label">Flexibilidad activa</span>
+            <span class="check">✓</span>
+          </div>
+          <div class="opt"><span class="key">C</span><span class="label">Flexibilidad balística</span></div>
+        </div>
+        <div class="qcard-foot">
+          <span>Comprobar · <span style="color:var(--ink-2)">Enter ⏎</span></span>
+          <span class="btn-mini">Siguiente →</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TRUST STRIP -->
+  <div class="trust">
+    <span class="label">Funciona con</span>
+    <div class="formats">
+      <span class="fmt"><span class="badge b-pdf">PDF</span> Apuntes</span>
+      <span class="fmt"><span class="badge b-docx">DOC</span> Word</span>
+      <span class="fmt"><span class="badge b-pptx">PPT</span> PowerPoint</span>
+      <span class="fmt"><span class="badge b-txt">TXT</span> Texto plano</span>
+      <span class="fmt"><span class="badge b-web">URL</span> Páginas web</span>
+      <span class="fmt"><span class="badge b-img">IMG</span> Fotos de pizarra</span>
+      <span class="fmt"><span class="badge b-yt">YT</span> YouTube</span>
+    </div>
+  </div>
+
+</div><!-- /wrap -->
+
+
+<!-- SOURCES -->
+<section id="fuentes">
+  <div class="wrap">
+    <div class="section-eyebrow"><span class="num">01</span> Fuentes</div>
+    <h2 class="section-title">Mete <em>lo que sea</em>. <br/>Quizy lo convierte en preguntas.</h2>
+    <p class="section-sub">
+      No te limitamos a un solo formato. Combina PDFs de clase, un vídeo de YouTube y
+      un par de enlaces. Quizy lee todo y genera un único test coherente.
+    </p>
+
+    <div class="sources-grid">
+
+      <div class="src feature">
+        <div class="src-ico">▶</div>
+        <h3>YouTube → Test</h3>
+        <p>Pega un enlace. Extraemos los subtítulos del vídeo, los analizamos y generamos preguntas sobre lo que se explica. Funciona con vídeos en ES e EN.</p>
+        <div class="yt-mock"></div>
+        <div class="tag">SOPORTE PARA SUBTÍTULOS ES · EN</div>
+      </div>
+
+      <div class="src">
+        <div class="src-ico">📄</div>
+        <h3>PDFs y Word</h3>
+        <p>Sube tus apuntes tal cual los tengas. Hasta 50 páginas por documento.</p>
+        <div class="tag">PDF · DOCX · PPTX</div>
+      </div>
+
+      <div class="src">
+        <div class="src-ico">🌐</div>
+        <h3>Páginas web</h3>
+        <p>Pega un enlace y extraemos el contenido legible automáticamente.</p>
+        <div class="tag">WIKIPEDIA · BLOGS · WEBS</div>
+      </div>
+
+      <div class="src">
+        <div class="src-ico">🖼️</div>
+        <h3>Fotos de pizarra</h3>
+        <p>Una foto de los apuntes del compañero también vale. OCR con Pixtral.</p>
+        <div class="tag">JPG · PNG · WEBP</div>
+      </div>
+
+      <div class="src">
+        <div class="src-ico">📝</div>
+        <h3>Pega un texto</h3>
+        <p>¿Solo tienes un Notion o un Drive? Copia y pega y a correr.</p>
+        <div class="tag">SIN LÍMITE DE LONGITUD</div>
+      </div>
+
+      <div class="src">
+        <div class="src-ico">⊕</div>
+        <h3>Combina varias</h3>
+        <p>Mete 3 PDFs, un vídeo y un par de enlaces. Quizy hace un test único.</p>
+        <div class="tag">MULTI-FUENTE</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- HOW IT WORKS -->
+<section class="how-bg">
+  <div class="wrap">
+    <div class="section-eyebrow"><span class="num">02</span> Cómo funciona</div>
+    <h2 class="section-title">Tres pasos. <em>Cero excusas</em>.</h2>
+    <p class="section-sub">De los apuntes al aprobado en menos de lo que tardas en hacer un café.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Sube tu material</h3>
+        <p>Arrastra el PDF, pega el enlace, suelta la foto. Acepta hasta 7 tipos de fuente distintos al mismo tiempo.</p>
+        <span class="step-meta">~10 segundos</span>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Elige el nivel y dale</h3>
+        <p>Primaria, ESO, Bachi, Uni. Idioma, dificultad, tipo de pregunta. Por defecto: 10 preguntas mixtas en español.</p>
+        <span class="step-meta">~5 segundos</span>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Haz el test</h3>
+        <p>Corrección inmediata, modo flashcard, penalización configurable, repaso de errores. Descarga en PDF si quieres.</p>
+        <span class="step-meta">A tu ritmo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- DEMO / EXAMPLE -->
+<section>
+  <div class="wrap">
+    <div class="demo">
+      <div>
+        <div class="section-eyebrow"><span class="num">03</span> En acción</div>
+        <h2 class="section-title">Así se juega <em>un test</em>.</h2>
+        <p class="section-sub">
+          No es un Quizlet más. Quizy te corrige al momento, te enseña los fallos,
+          y te deja repasar solo lo que has suspendido.
+        </p>
+
+        <ul class="demo-points">
+          <li><b>01 / 04</b>Corrección al momento o solo al final — tú eliges.</li>
+          <li><b>02 / 04</b>Penalización configurable (sin penaliz., −0,25, −0,5, −1).</li>
+          <li><b>03 / 04</b>Modo flashcard, orden aleatorio o secuencial.</li>
+          <li><b>04 / 04</b>Repasa solo los errores. Exporta a PDF o WhatsApp.</li>
+        </ul>
+
+        <a class="btn btn-jade btn-lg" href="Create.html?sample=1">Probar el ejemplo gratis <span class="arrow">→</span></a>
+      </div>
+
+      <div class="demo-card">
+        <div class="demo-card-bar">
+          <span class="meta">3 / 10</span>
+          <div class="progress-track"><div class="progress-fill"></div></div>
+          <span class="timer">⏱ 08:42</span>
+        </div>
+        <div class="demo-card-body">
+          <span class="demo-card-tag">Opción múltiple · Difícil</span>
+          <p class="demo-card-q">En la flexibilidad <em>balística</em>, el movimiento de estiramiento se produce mediante…</p>
+          <div class="demo-opts">
+            <div class="demo-opt">
+              <span class="key">A</span>
+              <span class="label">…una postura mantenida durante 20-30 segundos.</span>
+            </div>
+            <div class="demo-opt correct">
+              <span class="key">B</span>
+              <span class="label">…rebotes rítmicos y repetidos al final del recorrido <span class="mark">articular</span>.</span>
+            </div>
+            <div class="demo-opt">
+              <span class="key">C</span>
+              <span class="label">…contracción isométrica del músculo antagonista.</span>
+            </div>
+            <div class="demo-opt">
+              <span class="key">D</span>
+              <span class="label">…ayuda externa de un compañero o entrenador.</span>
+            </div>
+          </div>
+        </div>
+        <div class="demo-card-foot">
+          <div class="stats">
+            <span><b>2</b> aciertos</span>
+            <span><b>0</b> fallos</span>
+            <span><b>30%</b> completado</span>
+          </div>
+          <span class="btn-mini" style="background:var(--jade);color:#fff;padding:8px 14px;border-radius:999px;font-size:12px">Siguiente →</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FEATURES GRID -->
+<section id="funciones" style="padding-top: 60px;">
+  <div class="wrap">
+    <div class="section-eyebrow"><span class="num">04</span> Lo que trae dentro</div>
+    <h2 class="section-title">Todo lo que <em>un test</em> necesita.<br/>Y un par de cosas más.</h2>
+    <p class="section-sub">Funciones pensadas para estudiar, no para presumir en una landing.</p>
+
+    <div class="features">
+
+      <div class="feat">
+        <div class="feat-ico">🌍</div>
+        <h3>Bilingüe</h3>
+        <p>Genera el test en un idioma con las respuestas en otro. Ideal para preparar bilingüe de inglés, francés o alemán.</p>
+      </div>
+
+      <div class="feat">
+        <div class="feat-ico">🎓</div>
+        <h3>Niveles educativos</h3>
+        <p>Primaria, 1º-2º ESO, 3º-4º ESO, Bachillerato, Universidad y adultos. Quizy adapta el lenguaje a cada uno.</p>
+      </div>
+
+      <div class="feat">
+        <div class="feat-ico">🃏</div>
+        <h3>Modo flashcard</h3>
+        <p>Si lo tuyo es memorizar definiciones, conjugaciones o fechas, da la vuelta a la carta.</p>
+      </div>
+
+      <div class="feat">
+        <div class="feat-ico">⚖️</div>
+        <h3>Penalización al gusto</h3>
+        <p>Sin penaliz., −0,25, −0,5, −1, −1 cada 3 errores, −1 cada 4. Como en tu examen real.</p>
+      </div>
+
+      <div class="feat">
+        <div class="feat-ico">↻</div>
+        <h3>Repasa errores</h3>
+        <p>Vuelve solo sobre las preguntas que has fallado. Hasta que no quede ninguna.</p>
+      </div>
+
+      <div class="feat">
+        <div class="feat-ico">📲</div>
+        <h3>Instalable (PWA)</h3>
+        <p>Funciona como app en el móvil. Y, si tienes conexión, también en el bus camino a clase.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap">
+    <h2>Tu próximo examen no se <em>lo va a creer</em>.</h2>
+    <p>Empieza ahora. Gratis, sin registro, sin tarjeta. En 30 segundos tienes tu primer test.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary btn-lg" href="Create.html">Crear mi primer test <span class="arrow">→</span></a>
+      <a class="btn btn-ghost btn-lg" href="Create.html?sample=1">O probar el ejemplo</a>
+    </div>
+    <div class="install-hint">📱 ¿Estás en el móvil? Toca compartir ⬆ y "Añadir a pantalla de inicio"</div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<div class="wrap">
+  <footer>
+    <div class="brand" style="font-size:22px">
+      <span class="dot" aria-hidden="true"></span>
+      <span>Quiz<em>y</em></span>
+    </div>
+    <div class="links">
+      <a href="#">Privacidad</a>
+      <a href="#">Términos</a>
+      <a href="#">Para profes</a>
+      <a href="#">Contacto</a>
+    </div>
+    <div style="font-family:var(--mono); font-size:11px">© 2026 · Hecho con apuntes 📓</div>
+  </footer>
+</div>
+
+</body>
+</html>

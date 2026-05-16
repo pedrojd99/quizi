@@ -1,0 +1,1477 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Quizy — Crear test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f4efe2;
+    --paper-2: #ebe4d2;
+    --ink: #16140f;
+    --ink-2: #4a463d;
+    --ink-3: #8a8576;
+    --rule: #d8cfb8;
+    --rule-2: #e6dfca;
+    --card: #ffffff;
+    --jade: #0a8f7a;
+    --jade-deep: #0b6a5b;
+    --jade-soft: #d9efe8;
+    --hl: #fde047;
+    --coral: #e85d5d;
+    --serif: "Instrument Serif", "Times New Roman", serif;
+    --sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  body::before {
+    content: "";
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      radial-gradient(circle at 13% 8%, rgba(0,0,0,0.025) 0 1px, transparent 1.5px),
+      radial-gradient(circle at 64% 71%, rgba(0,0,0,0.02) 0 1px, transparent 1.5px);
+    background-size: 200px 200px, 240px 240px;
+    opacity: 0.7;
+  }
+  button { font: inherit; cursor: pointer; }
+  input, textarea, select { font: inherit; }
+
+  /* ─── App shell ─── */
+  .app {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 1;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 32px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .brand {
+    display: flex; align-items: baseline; gap: 8px;
+    font-family: var(--serif);
+    font-size: 28px;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .brand .dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--jade);
+    transform: translateY(-2px);
+  }
+  .brand em { font-style: italic; color: var(--jade); }
+  .exit {
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 13px;
+    color: var(--ink-2);
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .exit:hover { color: var(--ink); border-color: var(--ink); }
+
+  /* ─── Step indicator ─── */
+  .stepper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    padding: 32px 0 12px;
+  }
+  .step-pill {
+    display: flex; align-items: center; gap: 10px;
+    padding: 6px 14px 6px 6px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.5);
+    color: var(--ink-3);
+    font-size: 13px;
+    font-family: var(--mono);
+    letter-spacing: 0.03em;
+    transition: all .25s ease;
+  }
+  .step-pill .n {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--paper-2);
+    color: var(--ink-3);
+    font-weight: 600;
+    font-size: 12px;
+  }
+  .step-pill.done .n {
+    background: var(--jade);
+    color: #fff;
+  }
+  .step-pill.done {
+    color: var(--ink-2);
+  }
+  .step-pill.active {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .step-pill.active .n {
+    background: var(--hl);
+    color: var(--ink);
+  }
+  .step-link {
+    width: 36px;
+    height: 1px;
+    background: var(--rule);
+    margin: 0 4px;
+  }
+
+  /* ─── Canvas ─── */
+  .canvas {
+    flex: 1;
+    max-width: 720px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 28px 32px 120px;
+    position: relative;
+  }
+  .step-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--jade-deep);
+    margin-bottom: 12px;
+  }
+  h1.step-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 48px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0 0 12px;
+  }
+  h1.step-title em { font-style: italic; color: var(--jade); }
+  .step-sub {
+    color: var(--ink-2);
+    margin: 0 0 32px;
+    font-size: 17px;
+    max-width: 540px;
+  }
+
+  /* ─── Source tabs (step 1) ─── */
+  .src-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+    padding: 5px;
+    background: rgba(0,0,0,0.04);
+    border-radius: 12px;
+    width: fit-content;
+  }
+  .src-tab {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 14px;
+    color: var(--ink-2);
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: all .15s;
+  }
+  .src-tab:hover { color: var(--ink); }
+  .src-tab.active {
+    background: var(--card);
+    color: var(--ink);
+    border-color: var(--rule-2);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .src-tab .ico {
+    width: 18px; height: 18px;
+    display: grid; place-items: center;
+    font-size: 13px;
+  }
+
+  /* ─── Input regions ─── */
+  .input-region { margin-bottom: 28px; }
+  .dropzone {
+    border: 2px dashed var(--rule);
+    border-radius: 16px;
+    padding: 48px 32px;
+    text-align: center;
+    background: rgba(255,255,255,0.4);
+    transition: all .2s;
+    cursor: pointer;
+  }
+  .dropzone:hover, .dropzone.drag-over {
+    border-color: var(--jade);
+    background: var(--jade-soft);
+    transform: translateY(-1px);
+  }
+  .dropzone .dz-icon {
+    width: 56px; height: 56px;
+    margin: 0 auto 16px;
+    border-radius: 14px;
+    background: var(--ink);
+    color: var(--paper);
+    display: grid; place-items: center;
+    font-size: 22px;
+  }
+  .dropzone h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 24px;
+    margin: 0 0 6px;
+  }
+  .dropzone .dz-hint {
+    color: var(--ink-3);
+    font-size: 13px;
+    font-family: var(--mono);
+  }
+  .dropzone .dz-types {
+    margin-top: 14px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-3);
+    letter-spacing: 0.06em;
+  }
+
+  textarea.input-text {
+    width: 100%;
+    min-height: 180px;
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    background: var(--card);
+    padding: 18px 20px;
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink);
+    resize: vertical;
+    transition: border-color .15s;
+  }
+  textarea.input-text:focus {
+    outline: none;
+    border-color: var(--jade);
+    box-shadow: 0 0 0 4px var(--jade-soft);
+  }
+  .url-input-wrap {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+  }
+  input.input-url {
+    flex: 1;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    background: var(--card);
+    padding: 14px 18px;
+    font-size: 15px;
+  }
+  input.input-url:focus {
+    outline: none;
+    border-color: var(--jade);
+    box-shadow: 0 0 0 4px var(--jade-soft);
+  }
+  .input-hint {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--ink-3);
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 18px;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 14px;
+    border: 1px solid transparent;
+    background: transparent;
+    transition: transform .15s ease, background .15s ease;
+    text-decoration: none;
+    color: inherit;
+  }
+  .btn-jade { background: var(--jade); color: #fff; }
+  .btn-jade:hover { background: var(--jade-deep); transform: translateY(-1px); }
+  .btn-jade:disabled, .btn-jade[aria-disabled="true"] {
+    background: var(--rule);
+    color: var(--ink-3);
+    cursor: not-allowed;
+    transform: none;
+  }
+  .btn-ink { background: var(--ink); color: var(--paper); }
+  .btn-ink:hover { background: #000; transform: translateY(-1px); }
+  .btn-ghost { border-color: var(--rule); color: var(--ink-2); }
+  .btn-ghost:hover { border-color: var(--ink); color: var(--ink); }
+  .btn-lg { padding: 15px 24px; font-size: 15px; }
+
+  /* ─── Added sources list ─── */
+  .added-section { margin-top: 26px; }
+  .added-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 12px;
+  }
+  .added-head h4 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 20px;
+    margin: 0;
+  }
+  .added-head .count {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+  .added-list { display: flex; flex-direction: column; gap: 8px; }
+  .added-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 12px 14px 12px 12px;
+    background: var(--card);
+    border: 1px solid var(--rule-2);
+    border-radius: 12px;
+  }
+  .added-item .src-ico-sm {
+    width: 36px; height: 42px;
+    border-radius: 6px;
+    display: grid; place-items: center;
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+  }
+  .added-item .src-info { flex: 1; min-width: 0; }
+  .added-item .src-info .name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .added-item .src-info .meta {
+    font-size: 12px;
+    color: var(--ink-3);
+    font-family: var(--mono);
+  }
+  .added-item .remove {
+    background: transparent;
+    border: none;
+    color: var(--ink-3);
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+  }
+  .added-item .remove:hover { background: var(--paper-2); color: var(--coral); }
+  .empty-sources {
+    padding: 16px;
+    border: 1px dashed var(--rule);
+    border-radius: 10px;
+    color: var(--ink-3);
+    font-size: 13px;
+    text-align: center;
+    font-style: italic;
+  }
+
+  /* ─── Sample callout ─── */
+  .sample-callout {
+    margin-top: 26px;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 14px;
+    padding: 18px 22px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+  .sample-callout .sc-ico {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: var(--hl);
+    color: var(--ink);
+    display: grid; place-items: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .sample-callout .sc-text { flex: 1; }
+  .sample-callout h5 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 18px;
+  }
+  .sample-callout p {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+  }
+  .sample-callout button {
+    background: var(--hl);
+    color: var(--ink);
+    border: none;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 13px;
+  }
+  .sample-callout button:hover { background: #fff; }
+
+  /* ─── Step 2: settings ─── */
+  .sources-summary {
+    background: var(--card);
+    border: 1px solid var(--rule-2);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+    display: flex;
+    gap: 18px;
+    align-items: center;
+  }
+  .sources-summary .stack {
+    display: flex;
+    flex-shrink: 0;
+  }
+  .sources-summary .stack > * {
+    width: 30px; height: 36px;
+    border-radius: 4px;
+    margin-right: -8px;
+    border: 2px solid var(--card);
+    display: grid; place-items: center;
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 600;
+  }
+  .sources-summary .info { flex: 1; min-width: 0; font-size: 14px; }
+  .sources-summary .info b { font-weight: 500; }
+  .sources-summary .info .meta {
+    color: var(--ink-3);
+    font-size: 12px;
+    font-family: var(--mono);
+    margin-top: 2px;
+  }
+  .sources-summary .edit-btn {
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .sources-summary .edit-btn:hover { border-color: var(--ink); color: var(--ink); }
+
+  .field-group { margin-bottom: 26px; }
+  .field-label {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 10px;
+  }
+  .field-label .name {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  .field-label .value {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--jade);
+    font-style: italic;
+  }
+  .chip-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .chip {
+    background: var(--card);
+    border: 1px solid var(--rule-2);
+    border-radius: 999px;
+    padding: 9px 16px;
+    font-size: 14px;
+    color: var(--ink-2);
+    transition: all .15s;
+    cursor: pointer;
+  }
+  .chip:hover { border-color: var(--ink); color: var(--ink); }
+  .chip.active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .chip.active.coral { background: var(--coral); border-color: var(--coral); }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+  select.input-select {
+    width: 100%;
+    appearance: none;
+    background: var(--card);
+    border: 1px solid var(--rule-2);
+    border-radius: 12px;
+    padding: 12px 38px 12px 16px;
+    font-size: 14px;
+    color: var(--ink);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%238a8576' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+  }
+  select.input-select:focus {
+    outline: none;
+    border-color: var(--jade);
+    box-shadow: 0 0 0 4px var(--jade-soft);
+  }
+
+  .advanced-toggle {
+    display: flex; align-items: center; gap: 10px;
+    background: transparent;
+    border: 1px dashed var(--rule);
+    border-radius: 12px;
+    padding: 14px 18px;
+    width: 100%;
+    font-size: 14px;
+    color: var(--ink-2);
+    margin-top: 8px;
+  }
+  .advanced-toggle:hover { border-color: var(--ink); color: var(--ink); }
+  .advanced-toggle .chev {
+    margin-left: auto;
+    transition: transform .25s;
+    font-size: 12px;
+  }
+  .advanced-toggle.open .chev { transform: rotate(180deg); }
+  .advanced-panel {
+    overflow: hidden;
+    transition: max-height .35s ease, opacity .25s;
+  }
+  .advanced-panel.closed {
+    max-height: 0;
+    opacity: 0;
+  }
+  .advanced-panel.open {
+    max-height: 1500px;
+    opacity: 1;
+    margin-top: 18px;
+  }
+  .toggle-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule-2);
+  }
+  .toggle-row:last-child { border-bottom: none; }
+  .toggle-row .tr-info {
+    flex: 1; padding-right: 12px;
+  }
+  .toggle-row .tr-info .name { font-size: 14px; font-weight: 500; }
+  .toggle-row .tr-info .desc { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+  .switch {
+    width: 42px; height: 24px;
+    border-radius: 999px;
+    background: var(--rule);
+    position: relative;
+    border: none;
+    padding: 0;
+    flex-shrink: 0;
+    transition: background .2s;
+  }
+  .switch::after {
+    content: "";
+    width: 18px; height: 18px;
+    background: #fff;
+    border-radius: 50%;
+    position: absolute;
+    top: 3px; left: 3px;
+    transition: transform .2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+  }
+  .switch.on { background: var(--jade); }
+  .switch.on::after { transform: translateX(18px); }
+
+  /* ─── Bottom bar ─── */
+  .bottombar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(244, 239, 226, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--rule);
+    padding: 16px 32px;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 18px;
+    z-index: 10;
+  }
+  .bottombar .inner {
+    max-width: 720px;
+    margin: 0 auto;
+    width: 100%;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 14px;
+  }
+  .bottombar .status {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+
+  /* ─── Step 3 generation ─── */
+  .generation {
+    text-align: center;
+    padding: 40px 0;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .gen-orb {
+    width: 80px; height: 80px;
+    margin: 0 auto 28px;
+    border-radius: 50%;
+    background: var(--ink);
+    position: relative;
+    overflow: hidden;
+    display: grid; place-items: center;
+  }
+  .gen-orb::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: conic-gradient(from 0deg, var(--jade) 0deg, transparent 90deg, transparent 360deg);
+    animation: spin 1.4s linear infinite;
+  }
+  .gen-orb::after {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+  .gen-orb .glyph {
+    position: relative;
+    z-index: 2;
+    color: var(--hl);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 36px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .gen-orb.done {
+    background: var(--jade);
+  }
+  .gen-orb.done::before { animation: none; background: var(--jade); }
+  .gen-orb.done::after { background: var(--jade); }
+  .gen-orb.done .glyph { color: #fff; font-style: normal; font-family: var(--sans); font-weight: 700; }
+
+  .generation h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 38px;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin: 0 0 8px;
+  }
+  .generation h2 em { font-style: italic; color: var(--jade); }
+  .generation .gen-sub {
+    color: var(--ink-3);
+    font-size: 15px;
+    margin: 0 0 36px;
+  }
+
+  .gen-log {
+    text-align: left;
+    background: var(--card);
+    border: 1px solid var(--rule-2);
+    border-radius: 14px;
+    padding: 20px 24px;
+    font-family: var(--mono);
+    font-size: 13px;
+    margin-bottom: 24px;
+  }
+  .gen-log .row {
+    display: flex; gap: 10px; align-items: center;
+    padding: 6px 0;
+  }
+  .gen-log .row .ic {
+    width: 18px; flex-shrink: 0; text-align: center;
+  }
+  .gen-log .row.pending { color: var(--ink-3); }
+  .gen-log .row.active { color: var(--ink); }
+  .gen-log .row.done { color: var(--jade-deep); }
+  .gen-log .row.active .ic {
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  .gen-progress {
+    height: 6px;
+    background: rgba(0,0,0,0.06);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .gen-progress-fill {
+    height: 100%;
+    background: var(--jade);
+    border-radius: 999px;
+    transition: width .6s ease;
+  }
+
+  /* preview card after generation */
+  .preview-card {
+    background: var(--card);
+    border: 1px solid var(--rule-2);
+    border-radius: 16px;
+    margin: 24px auto 28px;
+    overflow: hidden;
+    text-align: left;
+    box-shadow: 0 20px 40px -20px rgba(0,0,0,0.15);
+  }
+  .preview-card .pc-bar {
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--rule-2);
+    background: var(--paper-2);
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-2);
+    display: flex;
+    justify-content: space-between;
+  }
+  .preview-card .pc-bar .pill {
+    background: var(--jade-soft);
+    color: var(--jade-deep);
+    padding: 2px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 10px;
+  }
+  .preview-card .pc-body { padding: 22px 22px 18px; }
+  .preview-card .pc-q {
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1.25;
+    margin: 0 0 16px;
+  }
+  .preview-card .pc-opts {
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .preview-card .pc-opt {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--rule-2);
+    border-radius: 9px;
+    font-size: 13px;
+  }
+  .preview-card .pc-opt .k {
+    width: 20px; height: 20px;
+    border-radius: 5px;
+    background: var(--paper);
+    color: var(--ink-2);
+    display: grid; place-items: center;
+    font-family: var(--mono); font-size: 10px;
+  }
+
+  .generation-summary {
+    display: flex; gap: 22px;
+    justify-content: center;
+    margin: 14px 0 28px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+  .generation-summary b {
+    color: var(--ink);
+    font-weight: 500;
+    font-family: var(--sans);
+    font-size: 18px;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  /* ─── Page transition ─── */
+  .step-content {
+    opacity: 1;
+  }
+  @keyframes fadein {
+    from { transform: translateY(8px); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+  }
+
+  /* responsive */
+  @media (max-width: 640px) {
+    .canvas { padding: 22px 22px 140px; }
+    h1.step-title { font-size: 36px; }
+    .step-pill .lbl { display: none; }
+    .step-pill { padding: 6px; }
+    .step-link { width: 18px; }
+    .two-col { grid-template-columns: 1fr; }
+    .topbar { padding: 14px 22px; }
+    .bottombar { padding: 14px 22px; }
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useRef } = React;
+
+/* ─── data ─── */
+const SOURCE_TABS = [
+  { id: 'pdf',  label: 'Archivos',  icon: '📄' },
+  { id: 'text', label: 'Texto',     icon: '✎' },
+  { id: 'web',  label: 'Enlace',    icon: '◉' },
+  { id: 'image',label: 'Imagen',    icon: '◧' },
+  { id: 'yt',   label: 'YouTube',   icon: '▶' },
+];
+const SRC_BG = { pdf:'#d24a3d', docx:'#2b579a', pptx:'#d24726', txt:'#16140f', web:'#4b5563', img:'#7c3aed', yt:'#ff0033' };
+const SRC_LABEL = { pdf:'PDF', docx:'DOC', pptx:'PPT', txt:'TXT', web:'URL', img:'IMG', yt:'YT' };
+
+const LEVELS = [
+  { id:'prim',  label:'Primaria' },
+  { id:'eso12', label:'1º-2º ESO' },
+  { id:'eso34', label:'3º-4º ESO' },
+  { id:'bach',  label:'Bachillerato' },
+  { id:'uni',   label:'Universidad' },
+  { id:'adult', label:'Adultos' },
+];
+const COUNTS = [5, 10, 20, 30, 50, 'Todas'];
+const DIFFICULTIES = [
+  { id:'easy',   label:'Fácil' },
+  { id:'medium', label:'Medio' },
+  { id:'hard',   label:'Difícil' },
+];
+const LANGS = [
+  { id:'es', label:'🇪🇸 Español' },
+  { id:'en', label:'🇬🇧 English' },
+  { id:'fr', label:'🇫🇷 Français' },
+  { id:'de', label:'🇩🇪 Deutsch' },
+  { id:'it', label:'🇮🇹 Italiano' },
+  { id:'pt', label:'🇵🇹 Português' },
+];
+const QTYPES = [
+  { id:'mixed', label:'Mixto (todos los tipos)' },
+  { id:'mcq',   label:'Solo opción múltiple' },
+  { id:'tf',    label:'Solo verdadero/falso' },
+  { id:'fill',  label:'Solo rellenar huecos' },
+  { id:'short', label:'Solo respuesta corta' },
+];
+const PENALTIES = [
+  { id:'none',  label:'Sin penalización' },
+  { id:'q025',  label:'−0,25 por error' },
+  { id:'q05',   label:'−0,5 por error' },
+  { id:'q1',    label:'−1 por error' },
+  { id:'q1of3', label:'−1 por cada 3 errores' },
+  { id:'q1of4', label:'−1 por cada 4 errores' },
+];
+
+/* ─── Topbar / Stepper ─── */
+function Topbar({ onExit }) {
+  return (
+    <div className="topbar">
+      <a className="brand" href="Landing.html">
+        <span className="dot" />
+        Quiz<em>y</em>
+      </a>
+      <button className="exit" onClick={onExit}>✕ Salir</button>
+    </div>
+  );
+}
+
+function Stepper({ step }) {
+  const items = [
+    { n:1, lbl:'Fuente' },
+    { n:2, lbl:'Ajustes' },
+    { n:3, lbl:'Listo' },
+  ];
+  return (
+    <div className="stepper">
+      {items.map((it, i) => (
+        <React.Fragment key={it.n}>
+          <div className={`step-pill ${step === it.n ? 'active' : ''} ${step > it.n ? 'done' : ''}`}>
+            <span className="n">{step > it.n ? '✓' : it.n}</span>
+            <span className="lbl">{it.lbl}</span>
+          </div>
+          {i < items.length - 1 && <span className="step-link" />}
+        </React.Fragment>
+      ))}
+    </div>
+  );
+}
+
+/* ─── Step 1: Sources ─── */
+function Step1({ state, setState }) {
+  const [tab, setTab] = useState(state.sourceTab || 'pdf');
+  const [textVal, setTextVal] = useState('');
+  const [urlVal, setUrlVal] = useState('');
+  const [ytVal, setYtVal] = useState('');
+  const [dragOver, setDragOver] = useState(false);
+  const fileInputRef = useRef(null);
+
+  const addSource = (s) => {
+    setState(p => ({ ...p, sources: [...p.sources, { id: Date.now() + Math.random(), ...s }] }));
+  };
+  const removeSource = (id) => {
+    setState(p => ({ ...p, sources: p.sources.filter(s => s.id !== id) }));
+  };
+
+  const handleFiles = (files) => {
+    Array.from(files).slice(0, 3).forEach(f => {
+      const ext = (f.name.split('.').pop() || '').toLowerCase();
+      const t = ext === 'pdf' ? 'pdf' : ext === 'docx' ? 'docx' : ext === 'pptx' ? 'pptx' : 'txt';
+      addSource({ type: t, name: f.name, meta: `${(f.size/1024).toFixed(0)} KB` });
+    });
+  };
+  const handleDrop = (e) => {
+    e.preventDefault();
+    setDragOver(false);
+    handleFiles(e.dataTransfer.files);
+  };
+
+  const loadSample = () => {
+    setState(p => ({
+      ...p,
+      sources: [
+        { id: 'sample-1', type:'pdf', name:'Flexibilidad — Apuntes 3º ESO.pdf', meta:'24 páginas · ejemplo' },
+      ],
+      isSample: true,
+    }));
+  };
+
+  const inputRegion = () => {
+    if (tab === 'pdf') {
+      return (
+        <div
+          className={`dropzone ${dragOver ? 'drag-over' : ''}`}
+          onClick={() => fileInputRef.current?.click()}
+          onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
+          onDragLeave={() => setDragOver(false)}
+          onDrop={handleDrop}
+        >
+          <div className="dz-icon">⬆</div>
+          <h3>Arrastra los apuntes aquí</h3>
+          <div className="dz-hint">o haz click para seleccionar</div>
+          <div className="dz-types">PDF · DOCX · PPTX · TXT · máx. 50 MB</div>
+          <input
+            ref={fileInputRef}
+            type="file" multiple
+            accept=".pdf,.docx,.pptx,.txt"
+            style={{display:'none'}}
+            onChange={(e) => handleFiles(e.target.files)}
+          />
+        </div>
+      );
+    }
+    if (tab === 'text') {
+      return (
+        <div>
+          <textarea
+            className="input-text"
+            placeholder="Pega aquí tus apuntes, un Notion exportado, un email, lo que sea…"
+            value={textVal}
+            onChange={e => setTextVal(e.target.value)}
+          />
+          <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginTop:10}}>
+            <span className="input-hint">{textVal.length} caracteres · {textVal.trim().split(/\s+/).filter(Boolean).length} palabras</span>
+            <button
+              className="btn btn-ink"
+              disabled={textVal.trim().length < 20}
+              onClick={() => {
+                addSource({ type:'txt', name:`Texto pegado #${state.sources.filter(s=>s.type==='txt').length + 1}`, meta:`${textVal.trim().split(/\s+/).filter(Boolean).length} palabras` });
+                setTextVal('');
+              }}
+            >+ Añadir texto</button>
+          </div>
+        </div>
+      );
+    }
+    if (tab === 'web') {
+      return (
+        <div>
+          <div className="url-input-wrap">
+            <input
+              className="input-url"
+              placeholder="https://es.wikipedia.org/wiki/Flexibilidad_(deporte)"
+              value={urlVal}
+              onChange={e => setUrlVal(e.target.value)}
+            />
+            <button
+              className="btn btn-ink"
+              disabled={!urlVal.match(/^https?:\/\/\S+/)}
+              onClick={() => {
+                try {
+                  const u = new URL(urlVal);
+                  addSource({ type:'web', name: u.hostname + u.pathname.slice(0, 24), meta: u.hostname });
+                  setUrlVal('');
+                } catch(e) {}
+              }}
+            >+ Añadir</button>
+          </div>
+          <p className="input-hint">Quizy descargará y extraerá el texto de la página automáticamente.</p>
+        </div>
+      );
+    }
+    if (tab === 'image') {
+      return (
+        <div
+          className="dropzone"
+          onClick={() => fileInputRef.current?.click()}
+        >
+          <div className="dz-icon">◧</div>
+          <h3>Suelta una foto de la pizarra</h3>
+          <div className="dz-hint">o de unos apuntes hechos a mano</div>
+          <div className="dz-types">JPG · PNG · WEBP · GIF — máx. 4 MB · OCR con Pixtral</div>
+          <input
+            ref={fileInputRef}
+            type="file" multiple
+            accept="image/*"
+            style={{display:'none'}}
+            onChange={(e) => {
+              Array.from(e.target.files).slice(0, 3).forEach(f => {
+                addSource({ type:'img', name: f.name, meta:'imagen · OCR' });
+              });
+            }}
+          />
+        </div>
+      );
+    }
+    if (tab === 'yt') {
+      return (
+        <div>
+          <div className="url-input-wrap">
+            <input
+              className="input-url"
+              placeholder="https://www.youtube.com/watch?v=…"
+              value={ytVal}
+              onChange={e => setYtVal(e.target.value)}
+            />
+            <button
+              className="btn btn-ink"
+              disabled={!ytVal.match(/youtube\.com|youtu\.be/)}
+              onClick={() => {
+                addSource({ type:'yt', name:'Vídeo de YouTube', meta:'subtítulos ES · 12:34' });
+                setYtVal('');
+              }}
+            >▶ Añadir</button>
+          </div>
+          <p className="input-hint">Se extraen los subtítulos automáticos del vídeo. Funciona con subtítulos en ES o EN.</p>
+        </div>
+      );
+    }
+  };
+
+  return (
+    <div className="step-content" key={tab + state.sources.length}>
+      <div className="step-eyebrow">PASO 1 · FUENTE</div>
+      <h1 className="step-title">¿De dónde sale <em>el test</em>?</h1>
+      <p className="step-sub">Combina tantas fuentes como quieras. PDFs, vídeos, enlaces, fotos de los apuntes del compañero.</p>
+
+      <div className="src-tabs" role="tablist">
+        {SOURCE_TABS.map(t => (
+          <button
+            key={t.id}
+            role="tab"
+            className={`src-tab ${tab === t.id ? 'active' : ''}`}
+            onClick={() => setTab(t.id)}
+          >
+            <span className="ico">{t.icon}</span>
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="input-region">
+        {inputRegion()}
+      </div>
+
+      <div className="added-section">
+        <div className="added-head">
+          <h4>Fuentes añadidas</h4>
+          <span className="count">{state.sources.length} · {state.sources.length === 0 ? 'añade al menos una' : 'puedes añadir más'}</span>
+        </div>
+        {state.sources.length === 0 ? (
+          <div className="empty-sources">Aún no hay nada. Pega un texto, sube un PDF o tira un enlace.</div>
+        ) : (
+          <div className="added-list">
+            {state.sources.map(s => (
+              <div className="added-item" key={s.id}>
+                <div className="src-ico-sm" style={{background: SRC_BG[s.type] || '#666'}}>
+                  {SRC_LABEL[s.type] || '?'}
+                </div>
+                <div className="src-info">
+                  <div className="name">{s.name}</div>
+                  <div className="meta">{s.meta}</div>
+                </div>
+                <button className="remove" onClick={() => removeSource(s.id)} aria-label="Quitar">✕</button>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {state.sources.length === 0 && (
+        <div className="sample-callout">
+          <div className="sc-ico">★</div>
+          <div className="sc-text">
+            <h5>¿Sin material a mano?</h5>
+            <p>Carga el test de ejemplo: Flexibilidad · 3º ESO · 100 preguntas.</p>
+          </div>
+          <button onClick={loadSample}>Usar ejemplo</button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ─── Step 2: Settings ─── */
+function Step2({ state, setState, goBack }) {
+  const s = state.settings;
+  const set = (k, v) => setState(p => ({ ...p, settings: { ...p.settings, [k]: v } }));
+  const [adv, setAdv] = useState(false);
+
+  const totalWords = state.sources.reduce((acc, src) => {
+    if (src.meta && src.meta.includes('palabras')) return acc + parseInt(src.meta) || 0;
+    return acc + 1200; // estimate
+  }, 0);
+
+  return (
+    <div className="step-content">
+      <div className="step-eyebrow">PASO 2 · AJUSTES</div>
+      <h1 className="step-title">Ajusta <em>el test</em>.</h1>
+      <p className="step-sub">Lo esencial es lo de arriba. Lo demás solo si te apetece pelearte con las opciones.</p>
+
+      {/* sources summary */}
+      <div className="sources-summary">
+        <div className="stack">
+          {state.sources.slice(0, 4).map(src => (
+            <div key={src.id} style={{background: SRC_BG[src.type] || '#666'}}>
+              {SRC_LABEL[src.type] || '?'}
+            </div>
+          ))}
+          {state.sources.length > 4 && (
+            <div style={{background: 'var(--ink-3)'}}>+{state.sources.length - 4}</div>
+          )}
+        </div>
+        <div className="info">
+          <b>{state.sources.length} {state.sources.length === 1 ? 'fuente' : 'fuentes'}</b> · ~{totalWords.toLocaleString('es-ES')} palabras
+          <div className="meta">{state.sources.map(s => s.name).join(' · ').slice(0, 80)}{state.sources.map(s => s.name).join(' · ').length > 80 ? '…' : ''}</div>
+        </div>
+        <button className="edit-btn" onClick={goBack}>Editar</button>
+      </div>
+
+      {/* nº preguntas */}
+      <div className="field-group">
+        <div className="field-label">
+          <span className="name">Nº de preguntas</span>
+          <span className="value">{s.count}</span>
+        </div>
+        <div className="chip-row">
+          {COUNTS.map(c => (
+            <button key={c} className={`chip ${s.count === c ? 'active' : ''}`} onClick={() => set('count', c)}>{c}</button>
+          ))}
+        </div>
+      </div>
+
+      {/* nivel */}
+      <div className="field-group">
+        <div className="field-label">
+          <span className="name">Nivel educativo</span>
+          <span className="value">{LEVELS.find(l => l.id === s.level)?.label}</span>
+        </div>
+        <div className="chip-row">
+          {LEVELS.map(l => (
+            <button key={l.id} className={`chip ${s.level === l.id ? 'active' : ''}`} onClick={() => set('level', l.id)}>{l.label}</button>
+          ))}
+        </div>
+      </div>
+
+      {/* idioma + dificultad */}
+      <div className="two-col">
+        <div className="field-group" style={{marginBottom:0}}>
+          <div className="field-label">
+            <span className="name">Idioma de las preguntas</span>
+          </div>
+          <select className="input-select" value={s.language} onChange={e => set('language', e.target.value)}>
+            {LANGS.map(l => <option key={l.id} value={l.id}>{l.label}</option>)}
+          </select>
+        </div>
+        <div className="field-group" style={{marginBottom:0}}>
+          <div className="field-label">
+            <span className="name">Dificultad</span>
+            <span className="value">{DIFFICULTIES.find(d => d.id === s.difficulty)?.label}</span>
+          </div>
+          <div className="chip-row">
+            {DIFFICULTIES.map(d => (
+              <button key={d.id} className={`chip ${s.difficulty === d.id ? 'active' : ''}`} onClick={() => set('difficulty', d.id)}>{d.label}</button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div style={{marginTop: 28}}>
+        <button className={`advanced-toggle ${adv ? 'open' : ''}`} onClick={() => setAdv(v => !v)}>
+          <span>+ Más opciones</span>
+          <span style={{color: 'var(--ink-3)', fontSize: 13}}>tipo de pregunta · penalización · bilingüe · flashcard</span>
+          <span className="chev">▾</span>
+        </button>
+        <div className={`advanced-panel ${adv ? 'open' : 'closed'}`}>
+          <div className="field-group">
+            <div className="field-label">
+              <span className="name">Tipo de cuestionario</span>
+            </div>
+            <select className="input-select" value={s.type} onChange={e => set('type', e.target.value)}>
+              {QTYPES.map(q => <option key={q.id} value={q.id}>{q.label}</option>)}
+            </select>
+          </div>
+
+          <div className="field-group">
+            <div className="field-label">
+              <span className="name">Idioma secundario (bilingüe)</span>
+            </div>
+            <select className="input-select" value={s.secondLang || ''} onChange={e => set('secondLang', e.target.value || null)}>
+              <option value="">— Sin idioma secundario —</option>
+              {LANGS.map(l => <option key={l.id} value={l.id}>{l.label}</option>)}
+            </select>
+          </div>
+
+          <div className="field-group">
+            <div className="field-label">
+              <span className="name">Penalización por error</span>
+              <span className="value" style={{fontSize:16}}>{PENALTIES.find(p => p.id === s.penalty)?.label}</span>
+            </div>
+            <select className="input-select" value={s.penalty} onChange={e => set('penalty', e.target.value)}>
+              {PENALTIES.map(p => <option key={p.id} value={p.id}>{p.label}</option>)}
+            </select>
+            <div className="input-hint" style={{marginTop:8}}>Afecta a la nota final. Las respuestas en blanco no penalizan.</div>
+          </div>
+
+          <div className="field-group">
+            <div className="field-label"><span className="name">Más comportamiento</span></div>
+            <div>
+              <div className="toggle-row">
+                <div className="tr-info">
+                  <div className="name">Modo flashcard</div>
+                  <div className="desc">Estudia con tarjetas en lugar de un test cronometrado.</div>
+                </div>
+                <button className={`switch ${s.flashcard ? 'on' : ''}`} onClick={() => set('flashcard', !s.flashcard)} aria-label="Flashcard" />
+              </div>
+              <div className="toggle-row">
+                <div className="tr-info">
+                  <div className="name">Corrección inmediata</div>
+                  <div className="desc">Ver el resultado tras cada pregunta, no solo al final.</div>
+                </div>
+                <button className={`switch ${s.immediate ? 'on' : ''}`} onClick={() => set('immediate', !s.immediate)} aria-label="Corrección" />
+              </div>
+              <div className="toggle-row">
+                <div className="tr-info">
+                  <div className="name">Orden aleatorio</div>
+                  <div className="desc">Si está desactivado, las preguntas siguen el orden de los apuntes.</div>
+                </div>
+                <button className={`switch ${s.random ? 'on' : ''}`} onClick={() => set('random', !s.random)} aria-label="Orden" />
+              </div>
+              <div className="toggle-row">
+                <div className="tr-info">
+                  <div className="name">Tiempo límite</div>
+                  <div className="desc">{s.timeLimit > 0 ? `${s.timeLimit} minutos para el test entero` : 'Sin tiempo límite'}</div>
+                </div>
+                <button className={`switch ${s.timeLimit > 0 ? 'on' : ''}`} onClick={() => set('timeLimit', s.timeLimit > 0 ? 0 : 10)} aria-label="Tiempo" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ─── Step 3: Generation ─── */
+function Step3({ state, setState, onStart, goBack }) {
+  const [phase, setPhase] = useState(0); // 0..4 (4 = done)
+
+  const tasks = [
+    { id:'read',     label:`Leyendo ${state.sources.length} fuente${state.sources.length === 1 ? '' : 's'}…`, ms: 1200 },
+    { id:'analyze',  label:'Analizando contenido y temas clave', ms: 1100 },
+    { id:'generate', label:`Generando ${state.settings.count} preguntas con IA`, ms: 1400 },
+    { id:'validate', label:'Validando respuestas y dificultad', ms: 700 },
+  ];
+
+  useEffect(() => {
+    if (phase >= tasks.length) return;
+    const t = setTimeout(() => setPhase(p => p + 1), tasks[phase].ms);
+    return () => clearTimeout(t);
+  }, [phase]);
+
+  const done = phase >= tasks.length;
+  const progress = Math.min(100, (phase / tasks.length) * 100 + (done ? 0 : 8));
+
+  if (!done) {
+    return (
+      <div className="step-content">
+        <div className="step-eyebrow">PASO 3 · GENERANDO</div>
+        <div className="generation">
+          <div className="gen-orb"><span className="glyph">y</span></div>
+          <h2>Generando <em>tu test</em>…</h2>
+          <p className="gen-sub">No cierres la pestaña. Esto suele tardar entre 20 y 40 segundos.</p>
+
+          <div className="gen-progress"><div className="gen-progress-fill" style={{width: progress + '%'}} /></div>
+
+          <div className="gen-log">
+            {tasks.map((t, i) => {
+              const status = i < phase ? 'done' : i === phase ? 'active' : 'pending';
+              return (
+                <div key={t.id} className={`row ${status}`}>
+                  <span className="ic">{status === 'done' ? '✓' : status === 'active' ? '⟳' : '◯'}</span>
+                  <span>{t.label}</span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="step-content">
+      <div className="step-eyebrow">LISTO</div>
+      <div className="generation">
+        <div className="gen-orb done"><span className="glyph">✓</span></div>
+        <h2><em>Listo.</em> Tu test te espera.</h2>
+        <p className="gen-sub">{state.settings.count} preguntas generadas a partir de {state.sources.length} {state.sources.length === 1 ? 'fuente' : 'fuentes'}.</p>
+
+        <div className="generation-summary">
+          <div><b>{state.settings.count}</b>preguntas</div>
+          <div><b>~27s</b>generación</div>
+          <div><b>{LEVELS.find(l => l.id === state.settings.level)?.label}</b>nivel</div>
+        </div>
+
+        <div className="preview-card">
+          <div className="pc-bar">
+            <span>VISTA PREVIA · 1 / {state.settings.count}</span>
+            <span className="pill">Opción múltiple</span>
+          </div>
+          <div className="pc-body">
+            <p className="pc-q">¿Qué tipo de flexibilidad implica un movimiento <em>controlado</em> por el propio alumno?</p>
+            <div className="pc-opts">
+              <div className="pc-opt"><span className="k">A</span>Flexibilidad pasiva</div>
+              <div className="pc-opt"><span className="k">B</span>Flexibilidad activa</div>
+              <div className="pc-opt"><span className="k">C</span>Flexibilidad balística</div>
+              <div className="pc-opt"><span className="k">D</span>Flexibilidad estática-pasiva</div>
+            </div>
+          </div>
+        </div>
+
+        <div style={{display:'flex', gap:12, justifyContent:'center', flexWrap:'wrap'}}>
+          <button className="btn btn-jade btn-lg" onClick={onStart}>Empezar test →</button>
+          <button className="btn btn-ghost btn-lg" onClick={goBack}>Ajustar antes</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ─── Bottombar ─── */
+function Bottombar({ step, onBack, onNext, nextDisabled, nextLabel, statusText }) {
+  if (step === 3) return null;
+  return (
+    <div className="bottombar">
+      <div className="inner">
+        <button className="btn btn-ghost btn-lg" onClick={onBack}>
+          ← {step === 1 ? 'Volver al inicio' : 'Atrás'}
+        </button>
+        <span className="status">{statusText}</span>
+        <button className="btn btn-jade btn-lg" onClick={onNext} disabled={nextDisabled} aria-disabled={nextDisabled}>
+          {nextLabel} →
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* ─── App ─── */
+function App() {
+  const isSample = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('sample') === '1';
+  const [state, setState] = useState({
+    step: isSample ? 2 : 1,
+    sourceTab: 'pdf',
+    sources: isSample ? [{ id:'sample-1', type:'pdf', name:'Flexibilidad — Apuntes 3º ESO.pdf', meta:'24 páginas · ejemplo' }] : [],
+    isSample,
+    settings: {
+      count: 10,
+      level: 'eso34',
+      language: 'es',
+      difficulty: 'medium',
+      type: 'mixed',
+      secondLang: null,
+      penalty: 'q05',
+      flashcard: false,
+      immediate: true,
+      random: true,
+      timeLimit: 10,
+    },
+  });
+
+  const goNext = () => setState(p => ({ ...p, step: Math.min(3, p.step + 1) }));
+  const goBack = () => setState(p => ({ ...p, step: Math.max(1, p.step - 1) }));
+  const onExit = () => { window.location.href = 'Landing.html'; };
+  const onStart = () => { window.location.href = 'Test.html'; };
+
+  let nextLabel = 'Siguiente';
+  let nextDisabled = false;
+  let statusText = '';
+  if (state.step === 1) {
+    nextLabel = state.sources.length === 0 ? 'Añade una fuente' : 'Continuar';
+    nextDisabled = state.sources.length === 0;
+    statusText = state.sources.length > 0 ? `${state.sources.length} fuente${state.sources.length === 1 ? '' : 's'}` : 'sin fuentes';
+  } else if (state.step === 2) {
+    nextLabel = `Generar ${state.settings.count} preguntas`;
+    statusText = `${state.sources.length} fuente${state.sources.length === 1 ? '' : 's'} · ${state.settings.count} preguntas`;
+  }
+
+  return (
+    <div className="app">
+      <Topbar onExit={onExit} />
+      <Stepper step={state.step} />
+      <div className="canvas">
+        {state.step === 1 && <Step1 state={state} setState={setState} />}
+        {state.step === 2 && <Step2 state={state} setState={setState} goBack={goBack} />}
+        {state.step === 3 && <Step3 state={state} setState={setState} onStart={onStart} goBack={goBack} />}
+      </div>
+      <Bottombar
+        step={state.step}
+        onBack={state.step === 1 ? onExit : goBack}
+        onNext={goNext}
+        nextDisabled={nextDisabled}
+        nextLabel={nextLabel}
+        statusText={statusText}
+      />
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
