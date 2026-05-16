@@ -17,10 +17,18 @@
 
 ## 2. Mercado y posicionamiento
 
-### Público objetivo
-- **Primario**: estudiantes 12–22 años (ESO, Bachillerato, primeros años de uni)
-- **Secundario**: profesores que quieren testar a sus alumnos sin trabajo manual
-- **Terciario**: autoaprendizaje (idiomas, certificaciones, hobbies)
+### Público objetivo (decidido 2026-05-16 — v2 lo focaliza)
+
+- **Primario**: **Bachillerato España, 15-18 años**. Vive en TikTok, detecta el chantaje emocional desde 2017, paga 5€/mes si la app es buena.
+- **Secundario** (después de validar primario): ESO, Selectividad, primeros años universidad.
+- **Terciario** (Fase 4 del roadmap): profesores y academias (plan Profesor + Centro).
+
+**Por qué focalizar Bachillerato y no "Primaria-Universidad":**
+- Es la edad donde el estudio es intenso y el dinero existe (los padres pagan)
+- Es la edad donde TikTok/Instagram funcionan como canal #1 (Knowunity comprobado)
+- Es la edad donde la presión de clase tiene sentido (28 personas en aula real)
+- Es la edad donde la mascota no infantiliza si está bien diseñada
+- Una vez ganado este nicho, las edades adyacentes (3º-4º ESO, 1º-2º universidad) caen solas
 
 ### Mercado geográfico
 - **Fase 1**: España (mercado conocido, idioma nativo)
@@ -95,7 +103,7 @@
 - Mejorar calidad de las preguntas IA (revisar el prompt, validar antes de mostrar)
 - Modo oscuro
 - Accesibilidad (ARIA labels reales, navegación por teclado completa, lectores de pantalla)
-- **Adoptar el sistema visual del nuevo diseño (paper-editorial + jade + Instrument Serif)** — ya implementado en `Landing.html`, `Create.html`, `Test.html` de la rama desarrollo
+- **Adoptar el sistema visual v2 (electric + blob mascot)** — paquete completo en `design-v2/` con 8 pantallas mockup + análisis competitivo + panel de tweaks. Detalles en la nueva sección 3.7 más abajo.
 
 **Múltiples modos de estudio sobre el mismo material (inspirado en Quizlet, Fase 4 del roadmap):**
 El test no puede ser el único modo. Quizlet tiene 8 modos y eso es lo que hace que la gente vuelva. Para Quizy v1 nos quedamos con estos 5:
@@ -189,8 +197,9 @@ Sin esto, Quizy es solo un generador. Con esto, Quizy es una plataforma.
 **Biblioteca pública de tests:**
 - Cualquier usuario puede publicar uno de sus tests a la biblioteca pública (opcional, opt-in)
 - Los demás usuarios buscan por asignatura, nivel, idioma — encuentran tests ya hechos
-- Cada test tiene autor, número de veces realizado, valoración media, fecha
+- Cada test tiene autor (`@username`), número de plays, color de tag por asignatura
 - Sistema de likes/guardar favoritos
+- **Curación obligatoria, anti-Wuolah (decidido en v2):** la pantalla muestra **1 trending + 8 top + categorías**. Nunca listas infinitas con titles tipo "examen 1". Sin curación, la biblioteca no es producto, es vertedero.
 - **Este es el motor SEO**: cada test público es una URL indexable en Google
   - Ejemplo: `quizy.app/biblioteca/biologia-4-eso/fotosintesis-flujo-energia`
   - Cuando alguien busque "test fotosíntesis 4 ESO" → llega a Quizy → hace el test → considera registrarse
@@ -208,6 +217,80 @@ Sin esto, Quizy es solo un generador. Con esto, Quizy es una plataforma.
 - Sube tus apuntes desordenados, IA te devuelve un resumen estructurado
 - También Premium (Quizlet lo cobra como feature destacada)
 - Puede generar luego un test automático sobre ese resumen → loop perfecto
+
+### 3.6 Racha anti-chantaje (NUEVO — decisión clave de v2)
+
+Duolingo perfeccionó la racha pero la convirtió en arma de presión emocional. Las notificaciones "Duo está triste" funcionan en niños de 10 años; **en bachilleratos cínicos de 17 años envenena la marca**.
+
+**Reglas de la racha en Quizy (anti-Duolingo explícito):**
+
+- **Si rompes la racha, te devolvemos UN día gratis.** Una vez al mes. Sin trucos, sin descargar suscripción premium. La vida pasa.
+- **Sin notificaciones pasivo-agresivas.** Nada de "Quizy te echa de menos" o "tu profe te ha visto sin estudiar". Hay notificación push, sí, pero el copy es **honesto y corto** ("Toca 4 tests hoy").
+- **Calendario completo visible** estilo GitHub contributions: ver toda la racha te recuerda que YA hiciste algo, no solo lo que falta hoy.
+- **El número de racha es presencia, no amenaza.** Sale en home arriba a la derecha, no en pop-up.
+- **Sin shame moves** tipo "los estudiantes que estudian X minutos al día sacan Y nota más". No usamos miedo.
+
+Por qué esto importa: los estudiantes de bachillerato son hipersensibles al manipuleo emocional. Si Quizy no los trata como adultos, se van. Si los trata como adultos, vuelven.
+
+### 3.7 Identidad visual y sistema de diseño v2 (NUEVO — decidido 2026-05-16)
+
+Toda la sección anterior del plan asumía un sistema visual difuso. v2 cierra esto.
+
+**Paleta (electric, decidida):**
+
+| Token | Hex | Uso |
+|---|---|---|
+| `--q-primary` | `#6B5BFF` | Electric indigo. Marca acción (botones primarios) |
+| `--q-lime` | `#D6FF3E` | Acid lime. Marca progreso, éxito, racha |
+| `--q-pop` | `#FF4D8F` | Hot pink. Marca atención (errores, retos, urgencia) |
+| `--q-ink` | `#0F0E12` | Negro casi puro. Carga el 80% de tipografía e UI |
+| `--q-cream` | `#FAF7F0` | Crema/papel. Fondo principal |
+| `--q-cream-2` | `#F0EBDC` | Crema sombra. Fondos secundarios |
+
+**Regla cromática:** Ink + Cream cargan el 80% de la UI. Primary marca acción. Lime marca progreso/éxito. Pop marca atención. **Nada de gradientes excepto en la pantalla viral "Wrapped"**.
+
+**El panel de tweaks ofrece 4 paletas seleccionables** por si más adelante hace falta variar (Electric, Wuolah-warm, Anti-Duolingo-dark, Quizlet-clean).
+
+**Tipografía:**
+
+- **Display**: Bricolage Grotesque (variable font, ancho 100-110). Titulares, números grandes, cifras de resultados.
+- **Sans**: Geist. Body 14-16px, UI 12-14px. Neutral, alto en feature settings para legibilidad.
+- **Mono**: Geist Mono. Labels, eyebrow text, metadata.
+- **Serif italic**: Instrument Serif. **Solo en italic, solo en frases sueltas o decimales** ("8,5/10" donde el ,5 va en italic).
+
+**Mascota: Blob (NO búho, NO cerebro):**
+
+Forma orgánica, asexuada, sin especie reconocible. Aparece en home, racha y resultados — **nunca en el quiz mismo**. No es Duo, no es un búho, no tiene nombre todavía.
+
+Razón: búho está saturado (Duo), cerebro está saturado (Brainly, Brainscape), libro es genérico. Una mascota abstracta no compite con nadie.
+
+**Tono de voz (anti-AI-slop, anti-emoji):**
+
+| Lo que sí | Lo que no |
+|---|---|
+| "Te has comido el Romanticismo." | "¡Excelente trabajo! 🎉" |
+| "Acaba lo de ayer." | "✨ ¿Listo para más? ✨" |
+| "Te devolvemos un día." | "Duo está triste..." |
+| "Lo de ayer no contó. Hoy sí." | "¡No olvides estudiar hoy!" |
+
+Reglas:
+- Cómplice, no entusiasta
+- Corto, sin párrafos
+- Sin emojis (excepto en gestos puntuales)
+- Sin sparkles ✨ ni adjetivos IA ("amazing!", "fantástico!")
+
+**Las 8 pantallas ya diseñadas (en `design-v2/`):**
+
+1. **Onboarding** — 2 variantes (welcome + selector de fuente). Empezar sin pedir demografía.
+2. **Home** — Una misión visible por día ("Toca 4 tests hoy"). Racha arriba a la derecha. Para repasar abajo. Sin scroll infinito.
+3. **Upload PDF → IA** — Progreso honesto ("Leyendo 23/23 · Detectando 4 temas · Generando 12/20") + selector de temas detectados. Sin sparkles.
+4. **Quiz play** — Pregunta como protagonista (Bricolage 24-44px). Opciones grandes. Un solo CTA. Silencio editorial.
+5. **Resultados — DOBLE estilo con toggle:**
+   - **Wrapped (viral)**: 9:16, gradiente, número gigante. Listo para captura Instagram/Stories.
+   - **Editorial (preciso)**: nota equivalente "8,5/10" + desglose por tema + "foco para mañana". Para padres y profes.
+6. **Racha** — Calendario tipo GitHub + "congelado gratis 1×mes". Anti-chantaje (sección 3.6).
+7. **Biblioteca pública** — Curada: 1 trending + 8 top + categorías. Cada test con creador y plays.
+8. **Liga social** — "Tu clase 2º Bach-C" (28 personas). Pódium real (top 3 grandes, resto lista). Retos 1-a-1. Cierra martes 23:59 (lunes hay gasolina). Feed pequeño de logros.
 
 ---
 
@@ -394,25 +477,46 @@ Ver sección 3.3 arriba. Implementación detallada se hará en la Fase 4 del roa
 
 ## 10. Decisiones pendientes (a resolver antes/durante el roadmap)
 
-- [ ] **Nombre definitivo del producto.** ¿Quizy se queda? ¿Hay conflicto con Quizizz?
-- [ ] **Dominio.** Comprar `quizy.app` o `quizy.es` o similar (~12€/año)
-- [ ] **Logo y branding.** El actual (mascota robot/búho) funciona, pero ¿escalamos?
-- [ ] **Modelo de menores.** ¿Aceptamos cuentas de menores de 14 años? Si sí → consentimiento parental obligatorio
-- [ ] **Política de moderación de clases.** ¿Qué pasa si una clase se llena de contenido inapropiado? Reporte + revisión
-- [ ] **¿Quitar mascota actual y rediseñar?** O ¿mantener y darle nombre/personalidad?
-- [ ] **¿Permitir tests públicos (no de clase) en Marketplace?** Funcionaría como SEO orgánico potente
-- [ ] **¿Versión nativa Android/iOS o seguimos PWA?** PWA tiene limitaciones en iOS (notificaciones push limitadas hasta hace poco)
-- [ ] **Pricing testing.** Probar 4,99 vs 5,99 vs 6,99 con cohortes A/B
+**Resueltas por v2 (2026-05-16) — ya no se discuten:**
+- ~~Logo y branding~~ → sistema visual electric + tipografías + tokens decididos (sección 3.7)
+- ~~Mascota~~ → blob abstracto. Sin nombre todavía, sin especie reconocible (sección 3.7)
+- ~~Tests públicos / Marketplace~~ → SÍ, biblioteca pública curada como motor SEO (sección 3.5)
+- ~~Target~~ → Bachillerato España 15-18 años (sección 2)
+
+**Pendientes reales:**
+- [ ] **Nombre definitivo del producto.** ¿Quizy se queda? Verificar conflicto con Quizizz, comprobar `.app` y `.es` disponibles.
+- [ ] **Dominio.** Comprar `quizy.app` o `quizy.es` (~12€/año). Pendiente de validar nombre primero.
+- [ ] **Nombre de la mascota blob.** Necesita uno (corto, ambiguo, español-friendly).
+- [ ] **Modelo de menores.** ¿Aceptamos <14 años? Bachillerato típicamente 15+, pero alguno se cuela. RGPD requiere consentimiento parental.
+- [ ] **Política de moderación de clases y biblioteca pública.** Reporte + revisión IA antes de publicación.
+- [ ] **¿Versión nativa Android/iOS o seguimos PWA?** PWA tiene limitaciones en iOS (notificaciones push). Decisión recomendada: PWA primero, nativa después si MRR lo justifica.
+- [ ] **Pricing testing.** Probar 4,99 vs 5,99 vs 6,99 con cohortes A/B una vez en producción.
+- [ ] **Paleta secundaria del tweaks panel.** v2 ofrece 4 (Electric, Wuolah-warm, Anti-Duo-dark, Quizlet-clean). Decidir si las 4 quedan o solo Electric.
+- [ ] **Implementación de las 8 pantallas de v2 a vanilla JS** (v2 está en React + Babel CDN, pero Quizy es vanilla). Decisión: ¿migrar a React, mantener vanilla y reescribir, o algún híbrido?
 
 ---
 
 ## Próximo paso concreto
 
-**Fase 1 del roadmap, primera tarea:** reorganizar `index.html` separando JavaScript y CSS en archivos propios.
+**Antes de tocar código de producción, hay UNA decisión técnica que cierra el cuello de botella:**
 
-Razón: tocar un archivo de 4.900 líneas para añadir cuentas, clases, etc. va a ser un infierno. Primero separamos, luego construimos sobre estructura limpia.
+¿La app refactorizada de Quizy va en **vanilla JS** (mantener stack actual, reescribir las 8 pantallas de v2 sin React) o en **React** (migrar para reutilizar directamente las JSX de v2)?
 
-Estimación: 1–2 sesiones. Sin cambios visuales para el usuario final. Solo refactor.
+| Vanilla JS | React |
+|---|---|
+| ✅ Sin curva de aprendizaje | ❌ Tienes que aprender React |
+| ✅ Hosting más ligero | ✅ Reutiliza las JSX de v2 directamente |
+| ❌ Hay que reescribir 8 pantallas a mano | ✅ Copy-paste de los componentes del handoff |
+| ❌ Más tiempo (~2x) | ❌ Setup inicial (Vite/Next, build, deploy) |
+
+Decisión recomendada: **vanilla JS**, porque la curva de React es real y el resto del ecosistema (Supabase, Stripe) funciona perfecto sin framework. Las pantallas de v2 nos sirven como referencia visual pixel-perfect.
+
+**Una vez decidido eso:**
+
+1. Refactorizar `index.html` separando JS y CSS en archivos propios (Fase 1, 1-2 sesiones)
+2. Adoptar el sistema visual v2 (variables CSS de la paleta electric, importar Bricolage Grotesque y Geist, sustituir mascota actual por blob abstracto)
+3. Rehacer la pantalla de Quiz (la actual) con el diseño v2 de la pantalla 4
+4. Seguir con Home, Upload, Resultados, etc. en orden
 
 ---
 
