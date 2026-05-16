@@ -1293,3 +1293,305 @@
         /* Zona de config del test */
         .toggle-row { flex-wrap: wrap; gap: 4px; }
     }
+
+/* ============================================================
+   PANTALLA DE TEST · DISEÑO v2 ELECTRIC (aplicado 2026-05-16)
+   Scoped a #panel-pregunta: NO afecta proyectos/cargar/inicio/resultados.
+   Inspirado en design-v2/project/screens-2.jsx (QuizMobile + QuizWeb).
+   ============================================================ */
+
+#panel-pregunta {
+    background: var(--q-cream);
+    border-radius: 22px;
+    padding: 24px 24px 28px;
+    box-shadow: 0 8px 28px rgba(15, 14, 18, 0.06);
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+/* Barra superior de progreso */
+#panel-pregunta .barra-progreso {
+    height: 8px;
+    background: rgba(15, 14, 18, 0.08);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 10px;
+    border: 0;
+}
+#panel-pregunta .barra-progreso-rellena {
+    height: 100%;
+    background: var(--q-lime);
+    border-radius: 8px;
+    transition: width 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Info: contador + etiqueta tipo */
+#panel-pregunta .info-pregunta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: rgba(15, 14, 18, 0.55);
+    letter-spacing: 0.04em;
+}
+#panel-pregunta #contadorPregunta {
+    color: var(--q-ink);
+    font-weight: 600;
+}
+
+/* Etiqueta tipo: pill estilo v2 */
+#panel-pregunta .etiqueta-tipo {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    background: rgba(107, 91, 255, 0.10);
+    color: var(--q-primary);
+    border: 0;
+}
+#panel-pregunta .etiqueta-tipo.verdadero-falso { background: rgba(31, 211, 122, 0.12); color: var(--q-success); }
+#panel-pregunta .etiqueta-tipo.completar { background: rgba(255, 176, 32, 0.14); color: #8a5a00; }
+#panel-pregunta .etiqueta-tipo.respuesta-corta { background: rgba(255, 77, 143, 0.10); color: var(--q-pop); }
+
+/* Enunciado: protagonista, tipografía display */
+#panel-pregunta .enunciado {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(22px, 3.5vw, 36px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--q-ink);
+    margin: 0 0 28px;
+    text-wrap: balance;
+}
+#panel-pregunta .enunciado .hueco {
+    background: var(--q-lime);
+    padding: 0 8px;
+    border-radius: 6px;
+    color: var(--q-ink);
+}
+
+/* Lista de opciones */
+#panel-pregunta .lista-opciones {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Opción individual */
+#panel-pregunta .opcion {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    background: white;
+    border: 2px solid transparent;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--q-ink);
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s, border-color 0.15s;
+    box-shadow: 0 0 0 1px rgba(15, 14, 18, 0.05);
+    margin: 0;
+}
+#panel-pregunta .opcion:hover {
+    transform: translateY(-1px);
+    border-color: rgba(15, 14, 18, 0.25);
+    background: white;
+}
+
+/* Estados de opción */
+#panel-pregunta .opcion.seleccionada {
+    background: var(--q-ink);
+    color: var(--q-cream);
+    border-color: var(--q-ink);
+    box-shadow: none;
+}
+#panel-pregunta .opcion.correcta {
+    background: rgba(31, 211, 122, 0.14);
+    color: var(--q-ink);
+    border-color: var(--q-success);
+    box-shadow: none;
+}
+#panel-pregunta .opcion.incorrecta {
+    background: rgba(255, 82, 82, 0.10);
+    color: var(--q-ink);
+    border-color: var(--q-error);
+    box-shadow: none;
+}
+
+/* Badge letra (A/B/C/D) */
+#panel-pregunta .letra-opcion {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: rgba(15, 14, 18, 0.05);
+    color: var(--q-ink);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.15s, color 0.15s;
+}
+#panel-pregunta .opcion.seleccionada .letra-opcion {
+    background: var(--q-lime);
+    color: var(--q-ink);
+}
+#panel-pregunta .opcion.correcta .letra-opcion {
+    background: var(--q-success);
+    color: white;
+}
+#panel-pregunta .opcion.incorrecta .letra-opcion {
+    background: var(--q-error);
+    color: white;
+}
+
+/* Input de texto para preguntas tipo "completar" / "respuesta-corta" */
+#panel-pregunta .entrada-texto {
+    width: 100%;
+    background: white;
+    border: 2px solid rgba(15, 14, 18, 0.08);
+    border-radius: 14px;
+    padding: 16px 18px;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 22px;
+    color: var(--q-ink);
+    transition: border-color 0.15s;
+}
+#panel-pregunta .entrada-texto:focus {
+    outline: none;
+    border-color: var(--q-primary);
+}
+
+/* Bloque de feedback */
+#panel-pregunta #feedback:not(:empty) {
+    margin-top: 22px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+#panel-pregunta .feedback.acierto {
+    background: rgba(31, 211, 122, 0.12);
+    color: #0a6b3d;
+    border-left: 3px solid var(--q-success);
+}
+#panel-pregunta .feedback.fallo {
+    background: rgba(255, 82, 82, 0.10);
+    color: #8c2929;
+    border-left: 3px solid var(--q-error);
+}
+#panel-pregunta .feedback strong {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 17px;
+    display: block;
+    margin-bottom: 4px;
+}
+
+/* Botonera inferior */
+#panel-pregunta .botonera {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+    align-items: center;
+    justify-content: flex-end;
+}
+#panel-pregunta .botonera .btn {
+    padding: 14px 22px;
+    border-radius: 14px;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 15px;
+    background: var(--q-ink);
+    color: var(--q-cream);
+    border: 0;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s;
+}
+#panel-pregunta .botonera .btn:hover {
+    transform: translateY(-1px);
+    background: #000;
+}
+#panel-pregunta .botonera .btn.btn-secundario {
+    background: transparent;
+    color: rgba(15, 14, 18, 0.55);
+    border: 1px solid rgba(15, 14, 18, 0.15);
+}
+#panel-pregunta .botonera .btn.btn-secundario:hover {
+    color: var(--q-ink);
+    border-color: var(--q-ink);
+    background: transparent;
+}
+
+/* Timer */
+#panel-pregunta .timer-display {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(15, 14, 18, 0.06);
+    color: var(--q-ink);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    border: 0;
+}
+#panel-pregunta .timer-display.urgente {
+    background: rgba(255, 82, 82, 0.14);
+    color: var(--q-error);
+    animation: pulso-timer 0.9s ease-in-out infinite;
+}
+@keyframes pulso-timer {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+}
+
+/* Responsive móvil */
+@media (max-width: 640px) {
+    #panel-pregunta {
+        padding: 18px 18px 22px;
+        border-radius: 18px;
+    }
+    #panel-pregunta .enunciado {
+        font-size: 22px;
+    }
+    #panel-pregunta .opcion {
+        padding: 14px 16px;
+        font-size: 14.5px;
+    }
+    #panel-pregunta .letra-opcion {
+        width: 28px;
+        height: 28px;
+        font-size: 13px;
+    }
+    #panel-pregunta .botonera {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+    #panel-pregunta .botonera .btn {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+    }
+}
+
