@@ -1257,7 +1257,30 @@ function barajar(array) {
 // ============================================================
 // BÚHO MASCOTA
 // ============================================================
+// MASCOTA v2: blob abstracto (sustituye al búho-robot anterior)
+// Misma firma owlSVG(exp, w) para compatibilidad con todas las llamadas existentes.
 function owlSVG(exp, w) {
+    w = w || 100;
+    // Mapeo expresión -> color + animación
+    var color = '';
+    var mood = '';
+    var anim = '';
+    switch (exp) {
+        case 'feliz':    color = 'lime'; anim = 'animado-flotando';   break;
+        case 'celebrar': color = 'lime'; anim = 'animado-celebrando'; mood = 'celebrar'; break;
+        case 'triste':   color = 'pop';  anim = 'animado-triste';     mood = 'triste';   break;
+        case 'animar':   color = '';     anim = 'animado-flotando';   break;
+        case 'sorpresa': color = 'lime'; anim = 'animado-saltando';   mood = 'sorpresa'; break;
+        default:         color = '';     anim = '';
+    }
+    return '<span class="blob ' + color + ' ' + mood + ' ' + anim +
+           '" style="font-size:' + w + 'px;" aria-hidden="true">' +
+           '<span class="smile"></span>' +
+           '</span>';
+}
+
+// Función legacy para no romper código antiguo (devuelve algo inerte)
+function _owlSVG_legacy_unused(exp, w) {
     w = w || 100;
     var h = Math.round(w * 1.22);
     var animClass = { feliz:'buho-flotando', celebrar:'buho-celebrando', triste:'buho-triste', animar:'buho-flotando', sorpresa:'buho-saltando' };

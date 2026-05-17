@@ -2593,3 +2593,102 @@ header p {
     }
 }
 
+/* ============================================================
+   MASCOTA BLOB · DISEÑO v2 ELECTRIC
+   Sustituye al búho. Forma orgánica, asexuada, sin especie.
+   Tamaño dinámico via font-size (eyes/mouth en em).
+   ============================================================ */
+
+.blob {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    background: var(--q-primary);
+    border-radius: 46% 54% 50% 50% / 50% 46% 54% 50%;
+    position: relative;
+    flex-shrink: 0;
+    line-height: 0;
+    /* Default font-size: si no se especifica, sale de 1em del contexto */
+}
+
+/* Ojos */
+.blob::before,
+.blob::after {
+    content: "";
+    position: absolute;
+    width: 0.14em;
+    height: 0.18em;
+    background: white;
+    border-radius: 50%;
+    top: 38%;
+}
+.blob::before { left: 28%; }
+.blob::after  { right: 28%; }
+
+/* Boca */
+.blob .smile {
+    position: absolute;
+    bottom: 24%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0.32em;
+    height: 0.14em;
+    border: 0.045em solid white;
+    border-top: 0;
+    border-radius: 0 0 0.5em 0.5em;
+    background: transparent;
+    display: block;
+}
+
+/* Variantes de color */
+.blob.lime { background: var(--q-lime); }
+.blob.lime::before,
+.blob.lime::after { background: var(--q-ink); }
+.blob.lime .smile { border-color: var(--q-ink); }
+.blob.pop  { background: var(--q-pop); }
+
+/* Expresiones */
+.blob.triste .smile {
+    bottom: 22%;
+    border: 0;
+    border-top: 0.045em solid white;
+    border-radius: 0.5em 0.5em 0 0;
+    height: 0.14em;
+}
+.blob.lime.triste .smile { border-top-color: var(--q-ink); }
+
+.blob.sorpresa .smile {
+    bottom: 26%;
+    width: 0.20em;
+    height: 0.20em;
+    border: 0.04em solid white;
+    border-radius: 50%;
+    background: transparent;
+}
+.blob.lime.sorpresa .smile { border-color: var(--q-ink); }
+
+.blob.celebrar .smile {
+    width: 0.40em;
+    height: 0.20em;
+    border-width: 0.055em;
+    border-radius: 0 0 0.5em 0.5em;
+    bottom: 22%;
+}
+
+/* Animaciones del blob (reutilizan las animaciones del búho existentes) */
+.blob.animado-flotando   { animation: buho-flotar 3.2s ease-in-out infinite; }
+.blob.animado-celebrando { animation: buho-celebrar 0.65s ease-in-out 4; transform-origin: center bottom; }
+.blob.animado-triste     { animation: buho-triste 2.8s ease-in-out infinite; }
+.blob.animado-saltando   { animation: buho-saltar 0.55s ease-out infinite alternate; }
+
+/* El "wrapper" del antiguo búho seguía existiendo: lo neutralizamos */
+.buho-wrap,
+.quizy-robot-anim {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* El SVG del búho viejo desaparece (por si queda alguna referencia) */
+.buho-svg { display: none !important; }
+
