@@ -1887,6 +1887,8 @@ function mostrarPanelProyectos() {
     document.getElementById('panel-inicio').style.display = 'none';
     document.getElementById('panel-pregunta').style.display = 'none';
     document.getElementById('panel-resultados').style.display = 'none';
+    var pClases = document.getElementById('panel-clases');
+    if (pClases) pClases.style.display = 'none';
     renderizarBienvenidaQuizy();
     renderizarProyectos();
 }

@@ -69,6 +69,7 @@
                     📥 Importar
                     <input type="file" accept=".json,application/json" style="display:none" onchange="importarTest(this)">
                 </label>
+                <button type="button" class="btn btn-secundario" onclick="mostrarPanelClases()" title="Mi clase y liga">🏆 Mi clase</button>
                 <button type="button" class="btn" data-i18n="nuevoProyecto" onclick="irAPanelCargar()">+ Nuevo proyecto</button>
             </div>
         </div>
@@ -357,6 +358,14 @@
             <div class="revision" id="zonaRevision" style="display:none;"></div>
         </div>
     </div>
+
+    <div class="panel" id="panel-clases" style="display:none;">
+        <div class="clases-cabecera">
+            <button type="button" class="btn-volver" onclick="mostrarPanelProyectos()" aria-label="Volver">← Volver</button>
+            <h2>🏆 Mi clase</h2>
+        </div>
+        <div id="clases-contenido"></div>
+    </div>
 </div>
 
 <!-- ============================================================
@@ -424,6 +433,7 @@
 
 <script src="js/config.js"></script>
 <script src="js/auth.js"></script>
+<script src="js/clases.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
