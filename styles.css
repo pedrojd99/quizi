@@ -2682,3 +2682,226 @@ header p {
 
 /* .buho-svg eliminado del DOM — ya no hace falta hidearlo */
 
+/* ============================================================
+   MODAL WRAPPED · Resultado viral 9:16 (estilo Spotify Wrapped)
+   Inspirado en design-v2/project/screens-2.jsx (ResultsWrappedMobile)
+   ============================================================ */
+
+.modal-wrapped {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 14, 18, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: wrapped-fadein 0.3s ease;
+}
+@keyframes wrapped-fadein {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.wrapped-canvas {
+    width: min(100%, 380px);
+    aspect-ratio: 9 / 16;
+    max-height: 90vh;
+    border-radius: 24px;
+    overflow: hidden;
+    background: linear-gradient(160deg, #6B5BFF 0%, #4B3DDB 60%, #FF4D8F 130%);
+    color: white;
+    position: relative;
+    padding: 24px 24px 22px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 30px 80px rgba(15, 14, 18, 0.6);
+    animation: wrapped-slideup 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes wrapped-slideup {
+    from { transform: translateY(30px); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+}
+
+/* Glow lime decorativo de fondo */
+.wrapped-glow {
+    position: absolute;
+    right: -60px;
+    top: 100px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: rgba(214, 255, 62, 0.20);
+    filter: blur(28px);
+    pointer-events: none;
+}
+
+/* Topbar con tag + cerrar */
+.wrapped-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+.wrapped-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 600;
+}
+.wrapped-cerrar {
+    background: rgba(255, 255, 255, 0.18);
+    color: white;
+    border: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.15s;
+    line-height: 1;
+}
+.wrapped-cerrar:hover {
+    background: rgba(255, 255, 255, 0.30);
+}
+
+/* Body central con score */
+.wrapped-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    position: relative;
+    z-index: 2;
+    padding: 16px 0;
+}
+
+.wrapped-subject {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.10em;
+    color: rgba(255, 255, 255, 0.70);
+    text-transform: uppercase;
+}
+
+.wrapped-score {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 0.85;
+    letter-spacing: -0.05em;
+    color: white;
+}
+.wrapped-score .num {
+    font-size: clamp(96px, 22vw, 130px);
+}
+.wrapped-score .denom {
+    font-size: clamp(40px, 9vw, 56px);
+    opacity: 0.50;
+}
+
+.wrapped-headline {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(22px, 5vw, 28px);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    max-width: 240px;
+    color: white;
+}
+
+/* Grid de mini-stats */
+.wrapped-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 14px;
+}
+.wrapped-stats .stat {
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    padding: 10px 12px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+.wrapped-stats .stat .k {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.10em;
+    color: rgba(255, 255, 255, 0.60);
+    text-transform: uppercase;
+    margin-bottom: 2px;
+}
+.wrapped-stats .stat .v {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+    line-height: 1;
+}
+.wrapped-stats .stat .sub {
+    font-family: var(--font-sans);
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.65);
+    margin-top: 2px;
+    display: block;
+}
+
+/* Botones inferiores */
+.wrapped-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: relative;
+    z-index: 2;
+}
+.wrapped-btn {
+    border: 0;
+    padding: 13px 18px;
+    border-radius: 12px;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: transform 0.15s;
+    text-align: center;
+}
+.wrapped-btn:hover {
+    transform: translateY(-1px);
+}
+.wrapped-btn.primary {
+    background: var(--q-lime);
+    color: var(--q-ink);
+}
+.wrapped-btn.ghost {
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.20);
+}
+
+/* Botón "Compartir wrapped" en la botonera de resultados */
+#panel-resultados .botonera .btn-wrapped {
+    background: linear-gradient(135deg, var(--q-primary), var(--q-pop));
+    color: white;
+    border: 0;
+}
+#panel-resultados .botonera .btn-wrapped:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(107, 91, 255, 0.30);
+    background: linear-gradient(135deg, var(--q-primary-deep), #d63d77);
+}
+
+@media (max-width: 640px) {
+    .wrapped-canvas {
+        padding: 20px 20px 18px;
+        max-height: 95vh;
+    }
+    .wrapped-score .num { font-size: 96px; }
+    .wrapped-score .denom { font-size: 42px; }
+}
+

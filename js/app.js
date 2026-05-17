@@ -1244,6 +1244,7 @@ let indiceActual = 0;
 let aciertos = 0;
 let respuestasUsuario = [];
 let configActual = {};
+let tiempoInicioTest = 0; // timestamp del inicio del test (para Wrapped)
 
 function barajar(array) {
     const a = array.slice();
@@ -2413,6 +2414,7 @@ function empezarTest() {
     aciertos = 0;
     respuestasUsuario = [];
     mostrandoSecundario = false; // Feature 10: resetear toggle bilingüe
+    tiempoInicioTest = Date.now(); // para el wrapped: calcular duración real
 
     document.getElementById('panel-inicio').style.display = 'none';
     document.getElementById('panel-resultados').style.display = 'none';
@@ -3200,6 +3202,107 @@ function mostrarResultados() {
         const hayErrores = proyectoActualId && (errores[proyectoActualId] || []).length > 0;
         btnRepaso.style.display = hayErrores ? 'inline-block' : 'none';
     }
+
+    // Guardar snapshot del resultado para la pantalla Wrapped
+    var proyectos = obtenerProyectos();
+    var proyectoActual = proyectos.find(function(p) { return p.id === proyectoActualId; });
+    var tiempoSegundos = tiempoInicioTest ? Math.round((Date.now() - tiempoInicioTest) / 1000) : 0;
+    ultimoResultado = {
+        aciertos: aciertos,
+        fallos: fallos,
+        total: total,
+        porcentaje: porcentaje,
+        proyectoNombre: proyectoActual ? proyectoActual.nombre : 'Test',
+        nivelTexto: nivel.textContent,
+        tiempoSeg: tiempoSegundos
+    };
+}
+
+// ============================================================
+// WRAPPED · Resultado viral 9:16 (diseño v2 electric)
+// ============================================================
+var ultimoResultado = null;
+
+function mostrarWrapped() {
+    if (!ultimoResultado) return;
+    var r = ultimoResultado;
+
+    // Asunto/proyecto en eyebrow
+    document.getElementById('wrappedSubject').textContent =
+        (r.proyectoNombre || 'TEST').toUpperCase() + ' · ' + r.total + ' PREGUNTAS';
+
+    // Score grande
+    document.getElementById('wrappedAciertos').textContent = r.aciertos;
+    document.getElementById('wrappedDenom').textContent = '/' + r.total;
+
+    // Headline contextual
+    var headline;
+    if (r.porcentaje >= 90)      headline = 'Te lo has comido.';
+    else if (r.porcentaje >= 70) headline = 'Lo tienes casi.';
+    else if (r.porcentaje >= 50) headline = 'Vas por el camino.';
+    else                         headline = 'Toca repasar.';
+    document.getElementById('wrappedHeadline').textContent = headline;
+
+    // Mini-stats grid
+    var tiempoFmt = formatearTiempoCorto(r.tiempoSeg);
+    var stats = [
+        { k: 'TIEMPO', v: tiempoFmt, sub: '' },
+        { k: 'NOTA', v: r.porcentaje + '%', sub: r.nivelTexto || '' },
+        { k: 'ACIERTOS', v: r.aciertos, sub: 'de ' + r.total },
+        { k: 'FALLOS', v: r.fallos, sub: '' }
+    ];
+    var statsHTML = stats.map(function(s) {
+        return '<div class="stat">' +
+               '<div class="k">' + s.k + '</div>' +
+               '<div class="v">' + s.v + '</div>' +
+               (s.sub ? '<span class="sub">' + s.sub + '</span>' : '') +
+               '</div>';
+    }).join('');
+    document.getElementById('wrappedStats').innerHTML = statsHTML;
+
+    document.getElementById('modalWrapped').style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+}
+
+function cerrarWrapped() {
+    document.getElementById('modalWrapped').style.display = 'none';
+    document.body.style.overflow = '';
+}
+
+function copiarTextoWrapped() {
+    if (!ultimoResultado) return;
+    var r = ultimoResultado;
+    var texto = 'He sacado ' + r.aciertos + '/' + r.total + ' en ' + r.proyectoNombre +
+                ' con Quizy 🎯\n' +
+                '#estudiandoconquizy';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(function() {
+            mostrarToastWrapped('Texto copiado. Pégalo en tu historia o WhatsApp');
+        }, function() {
+            mostrarToastWrapped('No se pudo copiar. Hazlo a mano: ' + texto);
+        });
+    } else {
+        mostrarToastWrapped(texto);
+    }
+}
+
+function mostrarToastWrapped(msg) {
+    var toast = document.createElement('div');
+    toast.textContent = msg;
+    toast.style.cssText = 'position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:var(--q-ink);color:var(--q-cream);padding:12px 20px;border-radius:12px;font-family:var(--font-sans);font-size:13px;font-weight:600;z-index:10001;box-shadow:0 8px 28px rgba(0,0,0,0.4);';
+    document.body.appendChild(toast);
+    setTimeout(function() {
+        toast.style.transition = 'opacity 0.3s';
+        toast.style.opacity = '0';
+        setTimeout(function() { toast.remove(); }, 300);
+    }, 2400);
+}
+
+function formatearTiempoCorto(seg) {
+    if (!seg || seg <= 0) return '—';
+    var m = Math.floor(seg / 60);
+    var s = seg % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
 }
 
 function mostrarRevision() {
