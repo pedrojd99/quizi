@@ -916,8 +916,7 @@
     .header-home:active { background: rgba(255,255,255,0.25); }
 
     /* ===== BÚHO MASCOTA ===== */
-    .buho-wrap { display:flex; flex-direction:column; align-items:center; gap:8px; }
-    .buho-svg { display:block; }
+    /* .buho-wrap se redefine en bloque v2 (inline-flex row con gap 12px). .buho-svg eliminado: el blob no es SVG */
     .buho-burbuja {
         background: #fff; border: 2.5px solid #0d9488; border-radius: 16px;
         padding: 8px 14px; font-size: 14px; font-weight: 600; color: #0f766e;
@@ -1008,12 +1007,7 @@
         50% { transform: translateY(-10px) rotate(3deg); }
         80% { transform: translateY(-5px) rotate(-2deg); }
     }
-    .buho-flotando .buho-svg { animation: buho-flotar 3.2s ease-in-out infinite; }
-    .buho-celebrando .buho-svg { animation: buho-celebrar 0.65s ease-in-out 4; }
-    .buho-triste .buho-svg { animation: buho-triste 2.8s ease-in-out infinite; }
-    .buho-saltando .buho-svg { animation: buho-saltar 0.55s ease-out; }
-    /* Pantalla pulsa siempre sutilmente */
-    .buho-svg rect[fill="#0d9488"] { animation: pantalla-pulso 2.5s ease-in-out infinite; }
+    /* Reglas legacy del SVG buho eliminadas (la mascota ahora es blob, ver bloque .blob arriba) */
 
     /* Búho mini en acierto */
     .buho-acierto-mini {
@@ -1282,9 +1276,6 @@
         /* Tarjetas de proyecto: texto más compacto */
         .proyecto-info h3 { font-size: 14px; }
         .proyecto-info span { font-size: 12px; }
-
-        /* Robot: más pequeño en pantallas pequeñas */
-        .buho-wrap svg { max-width: 80px; }
 
         /* Navegación flashcard */
         .fc-nav { gap: 6px; }
@@ -2689,6 +2680,5 @@ header p {
     gap: 12px;
 }
 
-/* El SVG del búho viejo desaparece (por si queda alguna referencia) */
-.buho-svg { display: none !important; }
+/* .buho-svg eliminado del DOM — ya no hace falta hidearlo */
 
