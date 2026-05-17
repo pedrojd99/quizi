@@ -3286,6 +3286,74 @@ function copiarTextoWrapped() {
     }
 }
 
+function descargarWrappedPNG() {
+    if (typeof html2canvas === 'undefined') {
+        mostrarToastWrapped('Librería de captura no cargada. Refresca la página');
+        return;
+    }
+    var canvas = document.getElementById('wrappedCanvas');
+    if (!canvas) return;
+
+    // Ocultar botones de acción para que no salgan en la imagen
+    var actions = document.querySelector('.wrapped-actions');
+    var topbarBtn = document.querySelector('.wrapped-cerrar');
+    if (actions) actions.style.visibility = 'hidden';
+    if (topbarBtn) topbarBtn.style.visibility = 'hidden';
+
+    mostrarToastWrapped('Generando imagen...');
+
+    html2canvas(canvas, {
+        scale: 2, // 2x para mayor calidad
+        useCORS: true,
+        backgroundColor: null,
+        logging: false
+    }).then(function(canvasPNG) {
+        // Restaurar botones
+        if (actions) actions.style.visibility = '';
+        if (topbarBtn) topbarBtn.style.visibility = '';
+
+        canvasPNG.toBlob(function(blob) {
+            if (!blob) {
+                mostrarToastWrapped('Error generando la imagen');
+                return;
+            }
+
+            // Intentar Web Share API (móvil) primero
+            if (navigator.canShare && navigator.canShare({ files: [new File([blob], 'wrapped.png', { type: 'image/png' })] })) {
+                var file = new File([blob], 'quizy-wrapped.png', { type: 'image/png' });
+                var r = ultimoResultado || {};
+                navigator.share({
+                    files: [file],
+                    title: 'Mi resultado en Quizy',
+                    text: 'He sacado ' + (r.aciertos || '') + '/' + (r.total || '') + ' en ' + (r.proyectoNombre || 'Quizy') + ' 🎯'
+                }).catch(function() {
+                    // Si el usuario cancela el share, descargar directamente
+                    descargarBlobComo(blob, 'quizy-wrapped.png');
+                });
+            } else {
+                // Fallback: descarga directa
+                descargarBlobComo(blob, 'quizy-wrapped.png');
+                mostrarToastWrapped('Imagen descargada. Compártela donde quieras');
+            }
+        }, 'image/png');
+    }).catch(function(err) {
+        if (actions) actions.style.visibility = '';
+        if (topbarBtn) topbarBtn.style.visibility = '';
+        mostrarToastWrapped('No se pudo generar la imagen: ' + err.message);
+    });
+}
+
+function descargarBlobComo(blob, nombre) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = nombre;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function() { URL.revokeObjectURL(url); }, 500);
+}
+
 function mostrarToastWrapped(msg) {
     var toast = document.createElement('div');
     toast.textContent = msg;

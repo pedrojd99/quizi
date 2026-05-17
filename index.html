@@ -14,6 +14,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..125,400..800&family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -375,7 +376,8 @@
             <div class="wrapped-stats" id="wrappedStats"></div>
         </div>
         <div class="wrapped-actions">
-            <button type="button" class="wrapped-btn primary" onclick="copiarTextoWrapped()">📋 Copiar para compartir</button>
+            <button type="button" class="wrapped-btn primary" onclick="descargarWrappedPNG()">📥 Descargar como imagen</button>
+            <button type="button" class="wrapped-btn ghost" onclick="copiarTextoWrapped()">📋 Copiar texto</button>
             <button type="button" class="wrapped-btn ghost" onclick="cerrarWrapped()">Cerrar</button>
         </div>
     </div>
