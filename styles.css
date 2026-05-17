@@ -2905,3 +2905,234 @@ header p {
     .wrapped-score .denom { font-size: 42px; }
 }
 
+/* ============================================================
+   AUTH · Modal de login/registro + botones del header
+   ============================================================ */
+
+/* Botón "Iniciar sesión" en header */
+.btn-iniciar-sesion {
+    position: absolute !important;
+    bottom: 14px !important;
+    right: 0 !important;
+    background: var(--q-primary) !important;
+    color: white !important;
+    border: 0 !important;
+    padding: 8px 16px !important;
+    border-radius: 999px !important;
+    font-family: var(--font-sans) !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.15s;
+}
+.btn-iniciar-sesion:hover {
+    background: var(--q-primary-deep) !important;
+    transform: translateY(-1px);
+}
+
+/* Avatar usuario (cuando hay sesión) */
+.user-avatar {
+    position: absolute !important;
+    bottom: 10px !important;
+    right: 0 !important;
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 50% !important;
+    background: var(--q-primary) !important;
+    color: white !important;
+    border: 0 !important;
+    font-family: var(--font-display) !important;
+    font-weight: 700 !important;
+    font-size: 15px !important;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, transform 0.15s;
+}
+.user-avatar:hover {
+    background: var(--q-primary-deep) !important;
+    transform: translateY(-1px);
+}
+
+/* Cuando hay login/avatar visible, esconder PWA install para no solapar */
+.btn-iniciar-sesion ~ .btn-instalar-pwa,
+.user-avatar:not([style*="display:none"]) ~ .btn-instalar-pwa {
+    display: none !important;
+}
+
+/* Modal overlay */
+.modal-auth {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 14, 18, 0.70);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: wrapped-fadein 0.25s ease;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    background: var(--q-cream);
+    border-radius: 22px;
+    padding: 32px 28px 28px;
+    box-shadow: 0 30px 80px rgba(15, 14, 18, 0.5);
+    position: relative;
+    animation: wrapped-slideup 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.auth-cerrar {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 32px;
+    height: 32px;
+    background: rgba(15, 14, 18, 0.06);
+    color: rgba(15, 14, 18, 0.5);
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.15s, color 0.15s;
+}
+.auth-cerrar:hover {
+    background: rgba(15, 14, 18, 0.12);
+    color: var(--q-ink);
+}
+
+.auth-titulo {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 26px;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    color: var(--q-ink);
+    margin: 0 0 6px;
+}
+
+.auth-subtitulo {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: rgba(15, 14, 18, 0.6);
+    line-height: 1.5;
+    margin: 0 0 22px;
+}
+
+/* Tabs login/registro */
+.auth-tabs {
+    display: flex;
+    background: rgba(15, 14, 18, 0.06);
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 22px;
+    gap: 2px;
+}
+.auth-tab {
+    flex: 1;
+    background: transparent;
+    border: 0;
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 13px;
+    color: rgba(15, 14, 18, 0.55);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+.auth-tab.activa {
+    background: white;
+    color: var(--q-ink);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* Formularios */
+.modal-auth form label {
+    display: block;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--q-ink);
+    margin: 12px 0 6px;
+}
+.modal-auth form label:first-child { margin-top: 0; }
+
+.modal-auth form input {
+    width: 100%;
+    background: white;
+    border: 1.5px solid rgba(15, 14, 18, 0.08);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    color: var(--q-ink);
+    transition: border-color 0.15s;
+}
+.modal-auth form input:focus {
+    outline: none;
+    border-color: var(--q-primary);
+}
+
+.auth-btn-primary {
+    width: 100%;
+    margin-top: 18px;
+    background: var(--q-ink);
+    color: var(--q-cream);
+    border: 0;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s;
+}
+.auth-btn-primary:hover {
+    transform: translateY(-1px);
+    background: #000;
+}
+
+/* Mensajes */
+.auth-mensaje {
+    margin-top: 14px;
+    padding: 0;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.4;
+    color: rgba(15, 14, 18, 0.6);
+    min-height: 18px;
+}
+.auth-mensaje.error {
+    color: var(--q-error);
+    background: rgba(255, 82, 82, 0.08);
+    padding: 10px 12px;
+    border-radius: 8px;
+}
+.auth-mensaje.exito {
+    color: var(--q-success);
+    background: rgba(31, 211, 122, 0.08);
+    padding: 10px 12px;
+    border-radius: 8px;
+}
+.auth-mensaje.info {
+    color: var(--q-primary);
+}
+
+@media (max-width: 640px) {
+    .auth-card {
+        padding: 26px 22px;
+    }
+    .auth-titulo {
+        font-size: 22px;
+    }
+    .btn-iniciar-sesion {
+        font-size: 11px !important;
+        padding: 7px 12px !important;
+    }
+}
+

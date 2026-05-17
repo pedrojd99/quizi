@@ -15,6 +15,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..125,400..800&family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -47,6 +48,8 @@
         </div>
         <p data-i18n="subtitulo">Sube tus apuntes · La IA crea las preguntas · Tú estudias mejor</p>
         <button type="button" class="btn-instalar-pwa" id="btnInstalarPWA" onclick="instalarPWA()">⬇ Instalar app</button>
+        <button type="button" class="btn-iniciar-sesion" id="btnIniciarSesion" onclick="abrirModalAuth('login')" style="display:none;">Iniciar sesión</button>
+        <button type="button" class="user-avatar" id="userAvatar" onclick="cerrarSesionUsuario()" style="display:none;" aria-label="Mi cuenta">?</button>
         <div class="banderas-idioma" id="banderasIdioma">
             <button type="button" class="bandera activa" data-lang="es" onclick="cambiarIdiomaUI('es')" title="Español"><img src="https://flagcdn.com/w40/es.png" alt="ES"></button>
             <button class="bandera" data-lang="en" onclick="cambiarIdiomaUI('en')" title="English"><img src="https://flagcdn.com/w40/gb.png" alt="EN"></button>
@@ -383,6 +386,44 @@
     </div>
 </div>
 
+<!-- ============================================================
+     MODAL AUTH · Login y Registro
+     ============================================================ -->
+<div class="modal-auth" id="modalAuth" style="display:none;">
+    <div class="auth-card">
+        <button type="button" class="auth-cerrar" onclick="cerrarModalAuth()" aria-label="Cerrar">✕</button>
+        <h2 class="auth-titulo">Bienvenido a Quizy</h2>
+        <p class="auth-subtitulo">Inicia sesión para sincronizar tus tests entre dispositivos.</p>
+
+        <div class="auth-tabs">
+            <button type="button" id="authTabLogin" class="auth-tab activa" onclick="cambiarTabAuth('login')">Iniciar sesión</button>
+            <button type="button" id="authTabRegistro" class="auth-tab" onclick="cambiarTabAuth('registro')">Crear cuenta</button>
+        </div>
+
+        <form id="authFormLogin" onsubmit="submitLogin(event)">
+            <label>Email</label>
+            <input type="email" id="authEmailLogin" required autocomplete="email">
+            <label>Contraseña</label>
+            <input type="password" id="authPasswordLogin" required autocomplete="current-password" minlength="6">
+            <button type="submit" class="auth-btn-primary">Entrar →</button>
+        </form>
+
+        <form id="authFormRegistro" onsubmit="submitRegistro(event)" style="display:none;">
+            <label>Nombre (cómo te ven los demás)</label>
+            <input type="text" id="authNombreRegistro" placeholder="Lucía García" maxlength="40">
+            <label>Email</label>
+            <input type="email" id="authEmailRegistro" required autocomplete="email">
+            <label>Contraseña</label>
+            <input type="password" id="authPasswordRegistro" required autocomplete="new-password" minlength="6" placeholder="Mínimo 6 caracteres">
+            <button type="submit" class="auth-btn-primary">Crear cuenta →</button>
+        </form>
+
+        <div id="authMensaje" class="auth-mensaje"></div>
+    </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
