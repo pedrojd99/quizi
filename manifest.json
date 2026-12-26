@@ -1,13 +1,12 @@
 {
-  "name": "Quizy — Generador de Tests con IA",
+  "name": "Quizy: tus apuntes, convertidos en examen",
   "short_name": "Quizy",
-  "description": "Genera tests de estudio personalizados con IA a partir de tus apuntes",
+  "description": "Sube tus apuntes y Quizy crea un test, lo corrige y te recuerda qué repasar cada día",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0d9488",
-  "theme_color": "#0d9488",
-  "orientation": "portrait-primary",
+  "background_color": "#e4eeec",
+  "theme_color": "#0b756c",
   "lang": "es",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },

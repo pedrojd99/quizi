@@ -1,57 +1,37 @@
-const CACHE = 'quizy-v1';
-const APP_FILES = ['./index.html', './manifest.json'];
+const CACHE = 'quizy-v4';
+const APP = [
+    './', 'index.html', 'manifest.json', 'css/app.css',
+    'js/i18n.js', 'js/motor.js', 'js/datos.js', 'js/fuentes.js', 'js/mascota.js', 'js/ejemplo.js', 'js/estudio.js', 'js/app.js',
+    'js/historia/base.js', 'js/historia/agrupacion1.js', 'js/historia/agrupacion2.js', 'js/historia/agrupacion3a.js', 'js/historia/agrupacion3b.js', 'js/historia/documentos.js',
+    'fonts/gabarito.woff2', 'fonts/atkinson-400.woff2', 'fonts/atkinson-700.woff2',
+    'vendor/pdf.min.js', 'vendor/pdf.worker.min.js', 'vendor/mammoth.min.js', 'vendor/jszip.min.js',
+    'icon-180.png', 'icon-192.png', 'icon-512.png'
+];
 
-// Instalar: cachear el HTML principal
-self.addEventListener('install', function(e) {
-    e.waitUntil(
-        caches.open(CACHE).then(function(cache) {
-            return cache.addAll(APP_FILES).catch(function() {});
-        })
-    );
-    self.skipWaiting();
+self.addEventListener('install', e => {
+    // Sin caché HTTP, para no mezclar archivos de versiones distintas
+    e.waitUntil(caches.open(CACHE)
+        .then(c => c.addAll(APP.map(u => new Request(u, { cache: 'reload' }))))
+        .then(() => self.skipWaiting()));
 });
 
-// Activar: limpiar cachés antiguas
-self.addEventListener('activate', function(e) {
-    e.waitUntil(
-        caches.keys().then(function(keys) {
-            return Promise.all(
-                keys.filter(function(k) { return k !== CACHE; })
-                    .map(function(k) { return caches.delete(k); })
-            );
-        }).then(function() { return self.clients.claim(); })
-    );
+self.addEventListener('activate', e => {
+    e.waitUntil(caches.keys()
+        .then(ks => Promise.all(ks.filter(k => k.startsWith('quizy-') && k !== CACHE).map(k => caches.delete(k))))
+        .then(() => self.clients.claim()));
 });
 
-// Fetch: network-first para API y CDN, cache-first para el resto
-self.addEventListener('fetch', function(e) {
-    var url = e.request.url;
-
-    // Siempre red para llamadas a la IA y recursos CDN que cambian
-    if (url.includes('workers.dev') || url.includes('mistral.ai') ||
-        url.includes('flagcdn.com') || url.includes('cdnjs.cloudflare.com') ||
-        url.includes('mammoth') || url.includes('jszip')) {
-        e.respondWith(
-            fetch(e.request).catch(function() {
-                return caches.match(e.request);
-            })
-        );
-        return;
-    }
-
-    // Cache-first para el resto (HTML, assets locales)
-    e.respondWith(
-        caches.match(e.request).then(function(cached) {
-            if (cached) return cached;
-            return fetch(e.request).then(function(response) {
-                if (response && response.status === 200 && response.type !== 'opaque') {
-                    var clone = response.clone();
-                    caches.open(CACHE).then(function(cache) {
-                        cache.put(e.request, clone);
-                    });
-                }
-                return response;
-            });
-        })
-    );
+self.addEventListener('fetch', e => {
+    const url = new URL(e.request.url);
+    if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+    const guardada = () => caches.match(e.request, { ignoreSearch: true });
+    const red = () => fetch(e.request).then(r => {
+        if (r.ok) { const copia = r.clone(); e.waitUntil(caches.open(CACHE).then(c => c.put(e.request, copia))); }
+        return r;
+    });
+    // Librerías y fuentes no cambian; el resto va primero a la red para recibir actualizaciones
+    const fija = /\/(vendor|fonts)\//.test(url.pathname);
+    e.respondWith(fija
+        ? guardada().then(r => r || red())
+        : red().catch(() => guardada().then(r => r || (e.request.mode === 'navigate' ? caches.match('index.html') : Response.error()))));
 });

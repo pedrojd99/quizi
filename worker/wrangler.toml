@@ -1,0 +1,24 @@
+# Tutor de Quizy. Para activarlo:
+#   1. npx wrangler kv namespace create USO      -> copia el id en kv_namespaces
+#   2. Pon en ORIGENES la dirección donde esté publicada la app
+#   3. npx wrangler secret put MISTRAL_API_KEY   (la clave nunca va en este archivo)
+#   4. npx wrangler deploy
+#   5. Copia la dirección del Worker en TUTOR_URL, en js/estudio.js. La CSP de index.html ya admite
+#      https://quizy-tutor.pedrojimenezdiaz.workers.dev; si es otra, cámbiala también allí.
+name = "quizy-tutor"
+main = "tutor.mjs"
+compatibility_date = "2026-01-01"
+
+[vars]
+ORIGENES = "https://PON-AQUI-TU-WEB"
+TOPE_DIARIO = "300"
+MODELO = "mistral-small-latest"
+
+[[ratelimits]]
+name = "LIMITE_IP"
+namespace_id = "1001"
+simple = { limit = 15, period = 60 }
+
+[[kv_namespaces]]
+binding = "USO"
+id = "PON-AQUI-EL-ID"
