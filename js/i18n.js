@@ -7,7 +7,7 @@ const IDIOMAS_IA = ['español', 'inglés', 'français', 'deutsch', 'italiano', '
 const TXT = {
     lema: ['Tus apuntes, convertidos en examen', 'Your notes, turned into an exam', 'Tes notes, transformées en examen', 'Deine Notizen, als Prüfung', 'I tuoi appunti, trasformati in esame', 'Os teus apontamentos, transformados em exame'],
     idioma: ['Idioma', 'Language', 'Langue', 'Sprache', 'Lingua', 'Idioma'],
-    inicio: ['Inicio', 'Home', 'Accueil', 'Startseite', 'Inizio', 'Início'],
+    inicio: ['Inicio', 'Home', 'Accueil', 'Start', 'Inizio', 'Início'],
     instalar: ['Instalar app', 'Install app', 'Installer', 'App installieren', 'Installa app', 'Instalar app'],
     iosInstalar: ['Para instalar Quizy, pulsa Compartir y luego «Añadir a pantalla de inicio».', 'To install Quizy, tap Share and then “Add to Home Screen”.', 'Pour installer Quizy, touche Partager puis « Sur l’écran d’accueil ».', 'Zum Installieren: Teilen antippen, dann „Zum Home-Bildschirm“.', 'Per installare Quizy, tocca Condividi e poi «Aggiungi a Home».', 'Para instalar o Quizy, toca em Partilhar e depois «Adicionar ao ecrã principal».'],
     cerrar: ['Cerrar', 'Close', 'Fermer', 'Schließen', 'Chiudi', 'Fechar'],
@@ -198,7 +198,7 @@ const TXT = {
     errImagen: ['No se ha podido abrir la imagen. Guárdala como JPG o PNG.', 'The image couldn’t be opened. Save it as JPG or PNG.', 'Impossible d’ouvrir l’image. Enregistre-la en JPG ou PNG.', 'Bild konnte nicht geöffnet werden. Speichere es als JPG oder PNG.', 'Impossibile aprire l’immagine. Salvala come JPG o PNG.', 'Não foi possível abrir a imagem. Guarda-a como JPG ou PNG.'],
 
     // Curso, plan, tutor y perfil
-    explorar: ['Explorar', 'Explore', 'Explorer', 'Entdecken', 'Esplora', 'Explorar'],
+    explorar: ['Explorar', 'Explore', 'Explorer', 'Kurse', 'Esplora', 'Explorar'],
     crear: ['Crear', 'Create', 'Créer', 'Erstellen', 'Crea', 'Criar'],
     tutor: ['Tutor', 'Tutor', 'Tuteur', 'Tutor', 'Tutor', 'Tutor'],
     perfil: ['Perfil', 'Profile', 'Profil', 'Profil', 'Profilo', 'Perfil'],

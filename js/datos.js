@@ -10,7 +10,8 @@ const CLAVES = {
     sesion: 'quizy_sesion',
     curso: 'quizy_curso',
     pau: 'quizy_pau',
-    chat: 'quizy_chat'
+    chat: 'quizy_chat',
+    juegos: 'quizy_juegos'
 };
 
 function leer(clave, porDefecto) {
@@ -72,7 +73,7 @@ const datos = {
 
     borrar(id) {
         escribir(CLAVES.proyectos, datos.proyectos().filter(p => p.id !== id));
-        [CLAVES.srs, CLAVES.stats, CLAVES.erroresAntiguos].forEach(k => {
+        [CLAVES.srs, CLAVES.stats, CLAVES.erroresAntiguos, CLAVES.juegos].forEach(k => {
             const o = leer(k, {});
             if (o[id]) { delete o[id]; escribir(k, o); }
         });
@@ -109,6 +110,16 @@ const datos = {
     racha: () => calcularRacha(leer(CLAVES.dias, {}), hoy()),
     hechasHoy: () => leer(CLAVES.dias, {})[hoy()] || 0,
 
+    // Récords: { fuente: { juego: puntos } }. Cada ritmo tiene el suyo, porque sin reloj es otro juego.
+    record: (fuente, juego, ritmo) => (leer(CLAVES.juegos, {})[fuente] || {})[ritmo === 'normal' ? juego : juego + '-' + ritmo],
+    anotarRecord(fuente, juego, ritmo, puntos) {
+        const previo = datos.record(fuente, juego, ritmo);
+        if (!(puntos > 0) || previo >= puntos) return false;
+        const todo = leer(CLAVES.juegos, {});
+        todo[fuente] = Object.assign({}, todo[fuente], { [ritmo === 'normal' ? juego : juego + '-' + ritmo]: puntos });
+        return escribir(CLAVES.juegos, todo);
+    },
+
     prefs: () => leer(CLAVES.prefs, {}),
     preferir(cambios) { escribir(CLAVES.prefs, Object.assign(datos.prefs(), cambios)); },
 
@@ -116,7 +127,7 @@ const datos = {
         return {
             quizy: 'copia', version: 2, creada: new Date().toISOString(),
             proyectos: datos.proyectos(), srs: leer(CLAVES.srs, {}), stats: leer(CLAVES.stats, {}), dias: leer(CLAVES.dias, {}),
-            curso: datos.curso()
+            curso: datos.curso(), juegos: leer(CLAVES.juegos, {})
         };
     },
 
@@ -176,6 +187,15 @@ const datos = {
             }
             datos.guardarCurso(cambios);
         }
+        const juegos = leer(CLAVES.juegos, {});
+        Object.entries(copia.juegos || {}).forEach(([fuente, marcas]) => {
+            if (!ids.has(fuente) && fuente.split(':')[0] !== HISTORIA.id) return;
+            Object.entries(marcas || {}).forEach(([juego, n]) => {
+                if (!/^[a-z]+(-[a-z]+)?$/.test(juego) || !Number.isFinite(n) || n <= ((juegos[fuente] || {})[juego] || 0)) return;
+                (juegos[fuente] = juegos[fuente] || {})[juego] = n;
+            });
+        });
+        escribir(CLAVES.juegos, juegos);
         Object.keys(copia.dias || {}).filter(esFecha).forEach(d => { dias[d] = Math.max(dias[d] || 0, parseInt(copia.dias[d]) || 0); });
         escribir(CLAVES.srs, srs); escribir(CLAVES.stats, stats); escribir(CLAVES.dias, dias);
         return nuevos.length;

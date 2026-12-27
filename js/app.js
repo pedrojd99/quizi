@@ -90,7 +90,7 @@ function ir(nueva, conservarScroll, sinHistorial) {
     vista = nueva;
     pintar();
     if (!conservarScroll) {
-        if (!sinHistorial) history.pushState({ vista, proyectoId, unidadId }, '');
+        if (!sinHistorial) history.pushState({ vista, proyectoId, unidadId, juegoId }, '');
         $('#aviso').classList.remove('visible');
         window.scrollTo(0, 0);
         const h = $('#vista h1');
@@ -99,8 +99,9 @@ function ir(nueva, conservarScroll, sinHistorial) {
 }
 function pintar() {
     const v = { inicio: vInicio, crear: vCrear, proyecto: vProyecto, editor: vEditor, test: vTest, tarjetas: vTarjetas, resultado: vResultado,
-        explorar: vExplorar, unidad: vUnidad, plan: vPlan, pau: vPau, tutor: vTutor, perfil: vPerfil }[vista];
+        juegos: vJuegos, juego: vJuego, explorar: vExplorar, unidad: vUnidad, plan: vPlan, pau: vPau, tutor: vTutor, perfil: vPerfil }[vista];
     const racha = datos.racha();
+    pararJuego();
     document.documentElement.lang = idiomaUI;
     document.title = 'Quizy — ' + t('lema');
     $('#vista').innerHTML = v();
@@ -113,6 +114,7 @@ function pintar() {
     pintarNav();
     controlarReloj();
     relojPau();
+    if (vista === 'juego') montarJuego();
 }
 
 // ---------- Vista: inicio ----------
@@ -134,7 +136,7 @@ function vInicio() {
             <div class="robot">${owlSVG('feliz', 176)}</div>
             <div><h1>${t('vacioTitulo')}</h1><p>${t('vacioInfo')}</p>
             <div class="fila">${boton('nuevo', t('nuevo'), 'btn')}${boton('ejemplo', t('probarEjemplo'))}</div></div>
-        </section>${promoCurso()}
+        </section>${juegoDelDia()}${promoCurso()}
         <div class="pie">${botonImportar()}</div>`;
     }
     const pend = pendientesDeHoy().length;
@@ -150,6 +152,7 @@ function vInicio() {
         <p>${pend ? t('repasoPor') : t('alDiaInfo')} ${hechas ? t('hechasHoy', { n: hechas }) : ''}</p>
         <div class="fila">${pend ? boton('repasarTodo', t('repasarAhora'), 'btn') : ''}${empezado ? boton('plan', t('planCrear'), pend ? 'btn-sec' : 'btn') : ''}</div></div>
     </section>`}
+    ${juegoDelDia()}
     ${empezado ? '' : promoCurso()}
     ${proyectos.length ? '' : `<section class="hoja"><h2>${t('vacioTitulo')}</h2><div class="fila">${boton('nuevo', t('nuevo'))}</div></section>`}
     <div class="cabecera" ${proyectos.length ? '' : 'hidden'}><h2>${t('misProyectos')}</h2>${boton('nuevo', t('nuevo'), pend ? 'btn-sec' : 'btn')}</div>
@@ -308,7 +311,7 @@ function vProyecto() {
         ${campo(t('orden'), `<select name="orden">${opcionesHtml([['azar', t('aleatorio')], ['temas', t('secuencial')]], pr.orden)}</select>`)}
         ${campo(t('penaliza'), `<select name="pen">${opcionesHtml(PENALIZACIONES.map(([v, k]) => [v, TXT[k] ? t(k) : k]), pr.pen || '0')}</select>`)}
         ${campo(t('tiempo'), `<input type="number" name="min" min="1" max="300" placeholder="${t('sinLimite')}" value="${esc(pr.min || '')}">`)}
-    </div><div class="fila"><button class="btn">${t('empezar')}</button>${boton('tarjetas', t('tarjetas'))}</div></form>
+    </div><div class="fila"><button class="btn">${t('empezar')}</button>${boton('tarjetas', t('tarjetas'))}${boton('jugarCon', t('juegos'), 'btn-sec', `data-f="${esc(p.id)}"`)}</div></form>
     ${(p.resumen || []).length ? `<details class="hoja"><summary>${t('resumen')}</summary><ul class="resumen">${p.resumen.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}
     ${e.temas.length > 1 ? `<section class="hoja"><h2>${t('temas')}</h2><p class="meta">${t('temasInfo')}</p><ul class="temas">${e.temas.map(x =>
         `<li><button type="button" data-a="tema" data-tema="${esc(x.tema)}" aria-label="${esc(t('practicarTema', { x: x.tema }))}, ${x.dominio}%">
@@ -863,6 +866,7 @@ window.addEventListener('popstate', ev => {
     if ($('#dialogo').open) $('#dialogo').close();
     proyectoId = e.proyectoId;
     unidadId = e.unidadId;
+    juegoId = e.juegoId;
     const perdida = /^(test|tarjetas|resultado)$/.test(e.vista) && (!sesion || !!sesion.fin !== (e.vista === 'resultado') || (sesion.modo === 'tarjetas') !== (e.vista === 'tarjetas') && !sesion.fin);
     ir(perdida ? 'inicio' : e.vista, false, true);
 });

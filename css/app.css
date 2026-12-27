@@ -241,11 +241,12 @@ details.hoja { display: block; }
 @keyframes q-lagrima { 0%, 35% { transform: translateY(0); opacity: 1; } 90%, 100% { transform: translateY(15px); opacity: 0; } }
 
 /* Navegación: la pestaña activa es una burbuja rellena a lápiz */
-#nav { position: fixed; inset: auto 0 0; z-index: 4; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: var(--papel); border-top: 2px solid var(--linea); padding: .35rem max(.25rem, calc(50% - 16rem)) calc(.35rem + env(safe-area-inset-bottom)); }
+#nav { position: fixed; inset: auto 0 0; z-index: 4; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); background: var(--papel); border-top: 2px solid var(--linea); padding: .35rem max(.25rem, calc(50% - 16rem)) calc(.35rem + env(safe-area-inset-bottom)); }
 #nav button { display: grid; justify-items: center; gap: .1rem; background: none; border: 0; padding: .15rem 0; min-height: 56px; font-size: .8125rem; line-height: 1.2; color: var(--suave); }
 #nav .icono { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border: 2px solid transparent; border-radius: 50%; }
 #nav button:hover .icono { border-color: var(--impreso); }
 #nav svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 24rem) { #nav button { font-size: .75rem; letter-spacing: -.01em; } }
 #nav [aria-current] { color: var(--tinta); font-weight: 700; }
 #nav [aria-current] .icono { background: var(--tinta); border-color: var(--tinta); color: var(--papel); animation: rellenar .22s ease-out; }
 .sin-nav main { padding-bottom: 4rem; }

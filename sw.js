@@ -1,8 +1,9 @@
-const CACHE = 'quizy-v4';
+const CACHE = 'quizy-v5';
 const APP = [
-    './', 'index.html', 'manifest.json', 'css/app.css',
+    './', 'index.html', 'manifest.json', 'css/app.css', 'css/juegos.css',
     'js/i18n.js', 'js/motor.js', 'js/datos.js', 'js/fuentes.js', 'js/mascota.js', 'js/ejemplo.js', 'js/estudio.js', 'js/app.js',
     'js/historia/base.js', 'js/historia/agrupacion1.js', 'js/historia/agrupacion2.js', 'js/historia/agrupacion3a.js', 'js/historia/agrupacion3b.js', 'js/historia/documentos.js',
+    'js/juegos/textos.js', 'js/juegos/nucleo.js', 'js/juegos/arte.js', 'js/juegos/escenario.js', 'js/juegos/juegos.js', 'js/juegos/sala.js',
     'fonts/gabarito.woff2', 'fonts/atkinson-400.woff2', 'fonts/atkinson-700.woff2',
     'vendor/pdf.min.js', 'vendor/pdf.worker.min.js', 'vendor/mammoth.min.js', 'vendor/jszip.min.js',
     'icon-180.png', 'icon-192.png', 'icon-512.png'

@@ -41,15 +41,16 @@ function apuntesHtml(txt, ocultar) {
 const PESTANAS = [
     ['inicio', '<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>'],
     ['explorar', '<path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13"/>'],
+    ['juegos', '<path d="M7.500 7h9a5 5 0 0 1 4.900 4l.6 3.500a2.700 2.700 0 0 1-4.700 2.200L15.500 15h-7l-1.800 1.700A2.700 2.700 0 0 1 2 14.500L2.600 11a5 5 0 0 1 4.900-4zM8 9.500v3M6.500 11h3M15 11h.01M17.500 11h.01"/>'],
     ['crear', '<path d="M12 5v14M5 12h14"/>'],
     ['tutor', '<path d="M4 5h16v11h-8l-4 4v-4H4zM8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/>'],
     ['perfil', '<circle cx="12" cy="8" r="4"/><path d="M4.5 20c.8-4 3.7-6 7.5-6s6.7 2 7.5 6"/>']
 ];
-const PESTANA_DE = { proyecto: 'inicio', editor: 'inicio', resultado: 'inicio', plan: 'inicio', unidad: 'explorar', pau: 'explorar' };
+const PESTANA_DE = { proyecto: 'inicio', editor: 'inicio', resultado: 'inicio', plan: 'inicio', unidad: 'explorar', pau: 'explorar', juego: 'juegos' };
 function pintarNav() {
     const nav = $('#nav');
     const examen = vista === 'pau' && leer(CLAVES.pau, {}).fase === 'hacer';
-    nav.hidden = vista === 'test' || vista === 'tarjetas' || examen;
+    nav.hidden = vista === 'test' || vista === 'tarjetas' || vista === 'juego' || examen;
     document.body.classList.toggle('sin-nav', nav.hidden);
     nav.setAttribute('aria-label', t('navegacion'));
     const activa = PESTANA_DE[vista] || vista;
@@ -181,7 +182,7 @@ function vUnidad() {
     <section class="hoja"><h2>Fechas clave</h2><ol class="cronologia">${u.fechas.map(([f, x]) => `<li><b>${f}</b><span>${x}</span></li>`).join('')}</ol></section>
     <section class="hoja"><h2>Conceptos</h2><dl class="conceptos">${u.conceptos.map(([c, d]) => `<dt>${c}</dt><dd>${d}</dd>`).join('')}</dl></section>
     <section class="hoja marcas"><h2>Ponte a prueba</h2><div class="fila">
-        ${boton('testTema', `Test de ${u.preguntas.length} preguntas`, 'btn')}${boton('tarjetasTema', 'Tarjetas de fechas y conceptos')}${boton('preguntarTema', 'Preguntar a Quizy')}</div></section>
+        ${boton('testTema', `Test de ${u.preguntas.length} preguntas`, 'btn')}${boton('tarjetasTema', 'Tarjetas de fechas y conceptos')}${boton('jugarCon', 'Jugar con este tema', 'btn-sec', `data-f="${HISTORIA.id}:u${u.id}"`)}${boton('preguntarTema', 'Preguntar a Quizy')}</div></section>
     <section class="hoja"><h2>Así cae en la PAU</h2><ul class="pau-lista">
         ${(u.cuestiones || []).map(([q], k) => `<li><p>${q}</p>${boton('practicar', 'Responder', 'btn-sec', `data-clase="c" data-ref="${u.id}:${k}"`)}</li>`).join('')}
         ${u.guion ? `<li><p>Desarrolle el tema: ${u.titulo}.</p>${boton('practicar', 'Desarrollar', 'btn-sec', `data-clase="t" data-ref="${u.id}"`)}</li>` : ''}
